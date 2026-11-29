@@ -292,6 +292,7 @@ export interface StressTest {
     capex?: number;
     fx?: number;
     cogs?: number;
+    funding?: number;
   };
   ativo: boolean;
 }

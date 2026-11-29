@@ -1,0 +1,10 @@
+import { Screen } from "../components/layout/Screen";
+export const S26 = () => <Screen n={26}><p>Em construção.</p></Screen>;
+export const S27 = () => <Screen n={27}><p>Em construção.</p></Screen>;
+export const S28 = () => <Screen n={28}><p>Em construção.</p></Screen>;
+export const S29 = () => <Screen n={29}><p>Em construção.</p></Screen>;
+export const S30 = () => <Screen n={30}><p>Em construção.</p></Screen>;
+export const S31 = () => <Screen n={31}><p>Em construção.</p></Screen>;
+export const S32 = () => <Screen n={32}><p>Em construção.</p></Screen>;
+export const S33 = () => <Screen n={33}><p>Em construção.</p></Screen>;
+export const S34 = () => <Screen n={34}><p>Em construção.</p></Screen>;
