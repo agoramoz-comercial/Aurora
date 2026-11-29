@@ -3,7 +3,7 @@
  * move focus (roving tabindex), the focused card scales up, glows in the
  * ambient colour and reveals its detail line. Enter activates.
  */
-import { useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 export interface RailItem {
@@ -22,15 +22,25 @@ export function Rail({
   onOpen,
   onFocusItem,
   width = 236,
+  snap = false,
+  autoFocus = false,
 }: {
   label: string;
   items: RailItem[];
   onOpen?: (id: string) => void;
   onFocusItem?: (id: string) => void;
   width?: number;
+  /** Opt-in: snap cards while swiping (touch). Off by default, so v3 is unchanged. */
+  snap?: boolean;
+  /** Opt-in: focus the first card on mount (console home). */
+  autoFocus?: boolean;
 }) {
   const [active, setActive] = useState(0);
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
+  useEffect(() => {
+    if (autoFocus) refs.current[0]?.focus({ preventScroll: true });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const move = (i: number) => {
     const n = (i + items.length) % items.length;
     setActive(n);
@@ -40,7 +50,10 @@ export function Rail({
     <div
       role="group"
       aria-label={label}
-      className="-mx-5 flex items-end gap-4 overflow-x-auto px-7 pb-6 pt-8 [mask-image:linear-gradient(90deg,#000_88%,transparent)] [scrollbar-width:none]"
+      className={cn(
+        "-mx-5 flex items-end gap-4 overflow-x-auto px-7 pb-6 pt-8 [mask-image:linear-gradient(90deg,#000_88%,transparent)] [scrollbar-width:none]",
+        snap && "snap-x snap-mandatory scroll-px-7",
+      )}
     >
       {items.map((it, i) => {
         const on = i === active;
@@ -71,7 +84,10 @@ export function Rail({
                 move(i - 1);
               }
             }}
-            className="cx-focusable relative flex shrink-0 origin-bottom flex-col justify-end overflow-hidden rounded-[var(--cx-r3)] border border-[var(--cx-hair)] p-4 text-left"
+            className={cn(
+              "cx-focusable relative flex shrink-0 origin-bottom flex-col justify-end overflow-hidden rounded-[var(--cx-r3)] border border-[var(--cx-hair)] p-4 text-left",
+              snap && "snap-start",
+            )}
             style={{
               width: on ? width * 1.3 : width,
               height: it.art ? (on ? 250 : 210) : on ? 190 : 156,

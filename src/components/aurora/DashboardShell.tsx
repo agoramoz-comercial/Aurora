@@ -11,6 +11,8 @@ import {
   type ReactNode,
 } from "react";
 import roomBg from "@/assets/room-bg.jpg";
+import { STAGE_SPOT } from "./console/palette";
+const ConsoleShell = lazy(() => import("./console/ConsoleShell"));
 import {
   goals,
   heroStats,
@@ -141,38 +143,30 @@ export function DashboardShell({ defaultActive = "home" }: { defaultActive?: Sec
   );
 }
 
-/** Where each area's ambient wash sits on the stage (crossfades on navigation). */
-const STAGE_SPOT: Record<SectionId, string> = {
-  home: "78% 12%",
-  proofmarket: "22% 18%",
-  financas: "70% 20%",
-  grid: "50% 34%",
-  bars: "82% 30%",
-  brokers: "30% 22%",
-  benchmarkPage: "60% 15%",
-  businessPlan: "25% 30%",
-  teslaModel: "75% 40%",
-  operadores: "65% 25%",
-  marketplace: "40% 20%",
-  settings: "50% 10%",
-};
+// STAGE_SPOT (where each area's light sits) is shared with the v4 console: console/palette.ts
 
 function Shell({ defaultActive }: { defaultActive: SectionId }) {
   const [active, setActive] = useState<SectionId>(defaultActive);
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [wizardSignal, setWizardSignal] = useState(0);
   const [reduceMotion, setReduceMotion] = useState(loadReduceMotion);
-  // Cockpit Aurora (v3) is the default shell; ?design=v2 keeps the previous one.
-  const [v3] = useState(
-    () =>
-      typeof window === "undefined" ||
-      new URLSearchParams(window.location.search).get("design") !== "v2",
+  // Cockpit Aurora (v3) is the default shell; ?design=v2 keeps the previous one
+  // and ?design=v4 opts into the «Console» shell (built on the v3 tokens).
+  const [design] = useState(() =>
+    typeof window === "undefined"
+      ? "v3"
+      : (new URLSearchParams(window.location.search).get("design") ?? "v3"),
   );
+  const v3 = design !== "v2";
+  const v4 = design === "v4";
   const [mode, setMode] = useAmbient();
   useEffect(() => {
-    if (v3) document.documentElement.dataset.design = "v3";
-    else delete document.documentElement.dataset.design;
-  }, [v3]);
+    const root = document.documentElement;
+    if (v3) root.dataset.design = "v3";
+    else delete root.dataset.design;
+    if (v4) root.dataset.console = "v4";
+    else delete root.dataset.console;
+  }, [v3, v4]);
 
   useEffect(() => {
     try {
@@ -285,6 +279,30 @@ function Shell({ defaultActive }: { defaultActive: SectionId }) {
       </motion.div>
     </AnimatePresence>
   );
+
+  if (v4)
+    return (
+      <MotionConfig reducedMotion={reduceMotion ? "always" : "user"}>
+        <Suspense fallback={<div className="min-h-screen" style={{ background: "#05070d" }} />}>
+          <ConsoleShell
+            active={active}
+            onSelect={setActive}
+            content={content}
+            mode={mode}
+            onMode={setMode}
+            onCommand={openPalette}
+            overlay={
+              <CommandPalette
+                open={paletteOpen}
+                onOpenChange={setPaletteOpen}
+                onNavigate={setActive}
+                onAddBroker={addBroker}
+              />
+            }
+          />
+        </Suspense>
+      </MotionConfig>
+    );
 
   if (v3)
     return (

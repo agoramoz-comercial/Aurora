@@ -392,6 +392,44 @@ h3 {
   --ambient-glow: 0.45;
 }
 
+/* ═══════════════════════════════════════════════════════════════════════
+   Aurora v4 «Console» (opt-in: ?design=v4). Same v3 rules, new token values
+   from docs/assessment/design/tokens.json (CodeForge set, AA on glass).
+   The console shell sets --ambient-rgb per area (console/palette.ts).
+   ═══════════════════════════════════════════════════════════════════════ */
+[data-design="v3"][data-console="v4"] {
+  --cx-bg: #05070d;
+  --cx-ink-1: #f3f6fb;
+  --cx-ink-2: #b9c4d6;
+  --cx-ink-3: #95a3b9;
+  --cx-hair: rgba(255, 255, 255, 0.12);
+  --cx-hair-2: rgba(255, 255, 255, 0.2);
+  --cx-good: #5ee3a1;
+  --cx-bad: #ff8a8a;
+  --cx-warn: #f6c95a;
+  --cx-glass-thin: rgba(26, 34, 54, 0.58);
+  --cx-glass-regular: rgba(20, 27, 44, 0.74);
+  --cx-glass-thick: rgba(15, 21, 36, 0.88);
+  --cx-r1: 10px;
+  --cx-r2: 14px;
+  --cx-r3: 20px;
+  --cx-r4: 28px;
+  --cx-shadow-1: 0 4px 16px rgba(0, 0, 0, 0.28);
+  --cx-shadow-2: 0 8px 24px rgba(0, 0, 0, 0.32);
+  --cx-shadow-3: 0 24px 64px rgba(0, 0, 0, 0.45);
+  --cx-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --cx-t-micro: 150ms;
+  --cx-t-comp: 200ms;
+  --cx-t-view: 250ms;
+  --cx-t-stage: 400ms;
+  --cx-accent: #2b63e0;
+  --cx-ring: #8fb8ff;
+  background: var(--cx-bg);
+}
+[data-console="v4"] :focus-visible {
+  outline-color: var(--cx-ring);
+}
+
 /* Glass materials — three thicknesses with a 1px top highlight */
 .cx-glass,
 .cx-glass-thin,

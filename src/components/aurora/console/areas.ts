@@ -5,6 +5,7 @@
  */
 import type { SectionId } from "../navigation";
 import type { Rgb } from "./ambient/AmbientField";
+import { PALETTE } from "./palette";
 
 export type Tone = "good" | "warn" | "bad";
 export interface ConsoleItem {
@@ -29,11 +30,6 @@ export interface ConsoleArea {
   ring?: { id: string; label: string; weight: number; color: string }[];
 }
 
-const rgb = (h: string): Rgb => [
-  parseInt(h.slice(1, 3), 16) / 255,
-  parseInt(h.slice(3, 5), 16) / 255,
-  parseInt(h.slice(5, 7), 16) / 255,
-];
 const it = (
   id: string,
   title: string,
@@ -47,8 +43,7 @@ const it = (
 export const AREAS: ConsoleArea[] = [
   {
     id: "home",
-    c1: rgb("#5b8cff"),
-    c2: rgb("#8b6cff"),
+    ...PALETTE.home,
     eyebrow: "Notícias · impacto em carteira",
     hero: {
       label: "Maior impacto hoje",
@@ -105,8 +100,7 @@ export const AREAS: ConsoleArea[] = [
   },
   {
     id: "proofmarket",
-    c1: rgb("#ff7ab6"),
-    c2: rgb("#8b6cff"),
+    ...PALETTE.proofmarket,
     eyebrow: "Aurora Chat · teses auditáveis",
     hero: {
       label: "Tese em destaque",
@@ -151,8 +145,7 @@ export const AREAS: ConsoleArea[] = [
   },
   {
     id: "financas",
-    c1: rgb("#3ee08f"),
-    c2: rgb("#2bb3c0"),
+    ...PALETTE.financas,
     eyebrow: "Finanças pessoais",
     hero: { label: "Património líquido", value: "1,24 M MZN", delta: "+3,2% no mês", tone: "good" },
     sub: "Orçamento do mês a 71% · 2 metas em dia.",
@@ -192,8 +185,7 @@ export const AREAS: ConsoleArea[] = [
   },
   {
     id: "grid",
-    c1: rgb("#5b8cff"),
-    c2: rgb("#3ee0d6"),
+    ...PALETTE.grid,
     eyebrow: "Carteira · gestão institucional",
     hero: {
       label: "Valor da carteira",
@@ -262,8 +254,7 @@ export const AREAS: ConsoleArea[] = [
   },
   {
     id: "bars",
-    c1: rgb("#f6c95a"),
-    c2: rgb("#ff8a5b"),
+    ...PALETTE.bars,
     eyebrow: "Analytics · técnica e risco",
     hero: { label: "Sinal do dia", value: "RSI 71", delta: "NVDA em sobrecompra", tone: "warn" },
     sub: "4 alertas técnicos ativos.",
@@ -310,8 +301,7 @@ export const AREAS: ConsoleArea[] = [
   },
   {
     id: "brokers",
-    c1: rgb("#3ee0d6"),
-    c2: rgb("#5b8cff"),
+    ...PALETTE.brokers,
     eyebrow: "Corretoras ligadas",
     hero: {
       label: "Saldo consolidado",
@@ -362,8 +352,7 @@ export const AREAS: ConsoleArea[] = [
   },
   {
     id: "benchmarkPage",
-    c1: rgb("#8b6cff"),
-    c2: rgb("#5b8cff"),
+    ...PALETTE.benchmarkPage,
     eyebrow: "Benchmark e projeções",
     hero: {
       label: "Face ao índice",
@@ -408,8 +397,7 @@ export const AREAS: ConsoleArea[] = [
   },
   {
     id: "businessPlan",
-    c1: rgb("#ff8a5b"),
-    c2: rgb("#f6c95a"),
+    ...PALETTE.businessPlan,
     eyebrow: "Plano de negócios",
     hero: {
       label: "Estado do plano",
@@ -461,8 +449,7 @@ export const AREAS: ConsoleArea[] = [
   },
   {
     id: "teslaModel",
-    c1: rgb("#bfa8ff"),
-    c2: rgb("#5b8cff"),
+    ...PALETTE.teslaModel,
     eyebrow: "Modelo financeiro e DCF",
     hero: {
       label: "Valor por ação (base)",
@@ -506,8 +493,7 @@ export const AREAS: ConsoleArea[] = [
   },
   {
     id: "operadores",
-    c1: rgb("#f6c95a"),
-    c2: rgb("#3ee08f"),
+    ...PALETTE.operadores,
     eyebrow: "Operadores · nota e contratos",
     hero: {
       label: "Melhor nota da semana",
@@ -552,8 +538,7 @@ export const AREAS: ConsoleArea[] = [
   },
   {
     id: "marketplace",
-    c1: rgb("#ff7ab6"),
-    c2: rgb("#f6c95a"),
+    ...PALETTE.marketplace,
     eyebrow: "Marketplace",
     hero: {
       label: "Destaque",
@@ -591,8 +576,7 @@ export const AREAS: ConsoleArea[] = [
   },
   {
     id: "settings",
-    c1: rgb("#95a3b9"),
-    c2: rgb("#5b8cff"),
+    ...PALETTE.settings,
     eyebrow: "Definições",
     hero: {
       label: "Modo ambiente",

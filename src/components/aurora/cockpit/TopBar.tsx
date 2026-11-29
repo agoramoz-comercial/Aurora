@@ -2,7 +2,7 @@
  * TopBar — the single Cockpit navigation: brand, area rail, live alert count,
  * search (⌘K) and the ambient light mode. Replaces the v2 sidebar and dock.
  */
-import { useMemo } from "react";
+import { useMemo, type ReactNode } from "react";
 import { BellRing, Search } from "lucide-react";
 import { getAlertCounts } from "@/data/alertsEngine";
 import type { SectionId } from "../navigation";
@@ -16,12 +16,15 @@ export function TopBar({
   onCommand,
   mode,
   onMode,
+  lead,
 }: {
   active: SectionId;
   onSelect: (id: SectionId) => void;
   onCommand: () => void;
   mode: AmbientMode;
   onMode: (m: AmbientMode) => void;
+  /** Opt-in (v4): element shown before the area rail, replacing the brand. */
+  lead?: ReactNode;
 }) {
   const alerts = useMemo(() => {
     const c = getAlertCounts();
@@ -29,23 +32,25 @@ export function TopBar({
   }, []);
   return (
     <header className="relative z-20 flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
-      <button
-        type="button"
-        onClick={() => onSelect("home")}
-        aria-label="Aurora — início"
-        className="flex h-10 items-center gap-2.5 rounded-full text-[15px] font-bold tracking-[0.02em] text-[var(--cx-ink-1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
-      >
-        <span
-          aria-hidden
-          className="h-[22px] w-[22px] rounded-[7px]"
-          style={{
-            background:
-              "conic-gradient(from 200deg, var(--ambient), #6cb8ff, #b48cff, var(--ambient))",
-            boxShadow: "0 0 18px rgba(var(--ambient-rgb), .5)",
-          }}
-        />
-        AURORA
-      </button>
+      {lead ?? (
+        <button
+          type="button"
+          onClick={() => onSelect("home")}
+          aria-label="Aurora — início"
+          className="flex h-10 items-center gap-2.5 rounded-full text-[15px] font-bold tracking-[0.02em] text-[var(--cx-ink-1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
+        >
+          <span
+            aria-hidden
+            className="h-[22px] w-[22px] rounded-[7px]"
+            style={{
+              background:
+                "conic-gradient(from 200deg, var(--ambient), #6cb8ff, #b48cff, var(--ambient))",
+              boxShadow: "0 0 18px rgba(var(--ambient-rgb), .5)",
+            }}
+          />
+          AURORA
+        </button>
+      )}
       <div className="order-3 w-full overflow-x-auto [scrollbar-width:none] xl:order-none xl:w-auto">
         <AreaRail active={active} onSelect={onSelect} />
       </div>
