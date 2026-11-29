@@ -197,7 +197,13 @@ export interface Metric {
   id: string;
   nome: string;
   pt: string;
-  grupo: "Crescimento" | "Rentabilidade" | "Liquidez" | "Eficiência" | "Endividamento" | "Qualidade dos resultados";
+  grupo:
+    | "Crescimento"
+    | "Rentabilidade"
+    | "Liquidez"
+    | "Eficiência"
+    | "Endividamento"
+    | "Qualidade dos resultados";
   unidade: "%" | "x" | "dias";
   formula: string;
   valores: Record<number, number>;
@@ -381,7 +387,16 @@ export interface AuditEvent {
   quando: string;
   passo: number;
   oQue: string;
-  tipo: "Criação" | "Edição" | "Aprovação" | "Rejeição" | "Upload" | "Cálculo" | "Pedido" | "Bloqueio" | "Exportação";
+  tipo:
+    | "Criação"
+    | "Edição"
+    | "Aprovação"
+    | "Rejeição"
+    | "Upload"
+    | "Cálculo"
+    | "Pedido"
+    | "Bloqueio"
+    | "Exportação";
   anterior?: string;
   novo?: string;
   motivo?: string;

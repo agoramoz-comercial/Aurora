@@ -1,4 +1,13 @@
-import { AlertOctagon, CheckCircle2, FlaskConical, Gauge, Link2, Plug, UserCheck, XCircle } from "lucide-react";
+import {
+  AlertOctagon,
+  CheckCircle2,
+  FlaskConical,
+  Gauge,
+  Link2,
+  Plug,
+  UserCheck,
+  XCircle,
+} from "lucide-react";
 import type { ReactNode } from "react";
 import type { Confidence, ModelCheck, PeriodType, ProcessStatus, ValueOrigin } from "../../types";
 import type { Tag } from "../../domain/steps";
@@ -16,10 +25,13 @@ const STATUS_TONE: Partial<Record<ProcessStatus, Tone>> = {
   "Em monitorização": "violet",
   Encerrado: "gray",
 };
-export const StatusBadge = ({ status }: { status: ProcessStatus }) => <Badge tone={STATUS_TONE[status] ?? "blue"}>{status}</Badge>;
+export const StatusBadge = ({ status }: { status: ProcessStatus }) => (
+  <Badge tone={STATUS_TONE[status] ?? "blue"}>{status}</Badge>
+);
 
 export function ConfidenceBadge({ value }: { value: number | Confidence }) {
-  const level: Confidence = typeof value === "number" ? (value >= 0.9 ? "Alta" : value >= 0.75 ? "Média" : "Baixa") : value;
+  const level: Confidence =
+    typeof value === "number" ? (value >= 0.9 ? "Alta" : value >= 0.75 ? "Média" : "Baixa") : value;
   const tone: Tone = level === "Alta" ? "green" : level === "Média" ? "amber" : "red";
   const txt = typeof value === "number" ? `${level} · ${Math.round(value * 100)}%` : level;
   return (
@@ -43,7 +55,16 @@ export function PeriodBadge({ tipo }: { tipo: PeriodType }) {
 }
 
 export function OriginBadge({ origem }: { origem: ValueOrigin }) {
-  const tone: Tone = origem === "Importado" ? "blue" : origem === "Calculado" ? "gray" : origem === "Ajustado" ? "amber" : origem === "Manual" ? "violet" : "amber";
+  const tone: Tone =
+    origem === "Importado"
+      ? "blue"
+      : origem === "Calculado"
+        ? "gray"
+        : origem === "Ajustado"
+          ? "amber"
+          : origem === "Manual"
+            ? "violet"
+            : "amber";
   return <Badge tone={tone}>{origem}</Badge>;
 }
 
@@ -65,10 +86,27 @@ export const DemoBadge = () => (
   </Badge>
 );
 
-export type Nature = "Facto" | "Estimativa" | "Hipótese" | "Cenário" | "Recomendação" | "Não disponível" | "Dado do cliente";
+export type Nature =
+  | "Facto"
+  | "Estimativa"
+  | "Hipótese"
+  | "Cenário"
+  | "Recomendação"
+  | "Não disponível"
+  | "Dado do cliente";
 export function NatureBadge({ n }: { n: Nature | string }) {
   const tone: Tone =
-    n === "Facto" ? "blue" : n === "Estimativa" ? "amber" : n === "Hipótese" ? "violet" : n === "Cenário" ? "violet" : n === "Recomendação" ? "green" : "gray";
+    n === "Facto"
+      ? "blue"
+      : n === "Estimativa"
+        ? "amber"
+        : n === "Hipótese"
+          ? "violet"
+          : n === "Cenário"
+            ? "violet"
+            : n === "Recomendação"
+              ? "green"
+              : "gray";
   return <Badge tone={tone}>{n}</Badge>;
 }
 
@@ -87,7 +125,14 @@ export function MetricCard({
   onClick?: () => void;
   footer?: ReactNode;
 }) {
-  const color = tone === "good" ? "text-[var(--afi-green)]" : tone === "warn" ? "text-[var(--afi-amber)]" : tone === "bad" ? "text-[var(--afi-red)]" : "";
+  const color =
+    tone === "good"
+      ? "text-[var(--afi-green)]"
+      : tone === "warn"
+        ? "text-[var(--afi-amber)]"
+        : tone === "bad"
+          ? "text-[var(--afi-red)]"
+          : "";
   const Tag = onClick ? "button" : "div";
   return (
     <Tag
@@ -96,7 +141,9 @@ export function MetricCard({
       className="afi-card block w-full p-4 text-left transition-colors duration-200 hover:border-[var(--afi-line2)]"
     >
       <div className="text-[12px] text-[var(--afi-muted)]">{label}</div>
-      <div className={`num mt-1 !text-left text-[22px] font-semibold tracking-tight ${color}`}>{value}</div>
+      <div className={`num mt-1 !text-left text-[22px] font-semibold tracking-tight ${color}`}>
+        {value}
+      </div>
       {sub ? <div className="mt-1 text-[12px] text-[var(--afi-muted)]">{sub}</div> : null}
       {footer ? <div className="mt-2">{footer}</div> : null}
     </Tag>
@@ -141,7 +188,9 @@ export function ModelCheckCard({ c, actions }: { c: ModelCheck; actions?: ReactN
         </div>
       </div>
       <div className="text-[11.5px] text-[var(--afi-dim)]">Origem: {c.origem}</div>
-      {c.justificado ? <div className="text-[12px] text-[var(--afi-amber)]">Justificação: {c.justificado}</div> : null}
+      {c.justificado ? (
+        <div className="text-[12px] text-[var(--afi-amber)]">Justificação: {c.justificado}</div>
+      ) : null}
       {actions ? <div className="flex flex-wrap gap-2">{actions}</div> : null}
     </div>
   );

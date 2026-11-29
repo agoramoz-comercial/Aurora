@@ -16,6 +16,7 @@ import {
   Landmark,
   LayoutDashboard,
   Library,
+  Map as MapIcon,
   Lock,
   Menu,
   Settings,
@@ -48,6 +49,7 @@ const ICONS: Record<string, LucideIcon> = {
   History,
   Library,
   Settings,
+  Map: MapIcon,
 };
 
 export const slugPath = (slug: string) => `/assessment/${slug}`;
@@ -65,7 +67,8 @@ export function processStatus(s: ReturnType<typeof useHub>["s"]): ProcessStatus 
   if (s.decision) {
     const r = s.decision.resultado;
     if (r === "Aprovado" || r === "Aprovado com condições" || r === "Rejeitado") return r;
-    if (r === "Informação solicitada" || r === "Parecer externo solicitado") return "Diligência adicional";
+    if (r === "Informação solicitada" || r === "Parecer externo solicitado")
+      return "Diligência adicional";
     return "Em comité";
   }
   if (!s.process.id) return "Rascunho";
@@ -90,10 +93,11 @@ function Stepper({ current, onPick }: { current: number; onPick: (n: number) => 
   const { s } = useHub();
   const [open, setOpen] = useState<Record<number, boolean>>({ 1: true, 2: true, 3: true });
   let blockedFrom: number | null = null;
-  for (const st of STEPS) if (!gate(st.n, s).ok) {
-    blockedFrom = st.n;
-    break;
-  }
+  for (const st of STEPS)
+    if (!gate(st.n, s).ok) {
+      blockedFrom = st.n;
+      break;
+    }
   return (
     <nav aria-label="Passos do processo (34)">
       {([1, 2, 3] as const).map((lote) => (
@@ -104,8 +108,12 @@ function Stepper({ current, onPick }: { current: number; onPick: (n: number) => 
             aria-expanded={open[lote]}
             onClick={() => setOpen((o) => ({ ...o, [lote]: !o[lote] }))}
           >
-            Lote {lote} · {lote === 1 ? "Fluxo documental" : lote === 2 ? "Análise financeira" : "Decisão"}
-            <ChevronDown size={13} className={cx("transition-transform duration-200", !open[lote] && "-rotate-90")} />
+            Lote {lote} ·{" "}
+            {lote === 1 ? "Fluxo documental" : lote === 2 ? "Análise financeira" : "Decisão"}
+            <ChevronDown
+              size={13}
+              className={cx("transition-transform duration-200", !open[lote] && "-rotate-90")}
+            />
           </button>
           {open[lote] ? (
             <ol className="space-y-0.5">
@@ -125,13 +133,24 @@ function Stepper({ current, onPick }: { current: number; onPick: (n: number) => 
                         className={cx(
                           "afi-dot",
                           done && "border-[var(--afi-green)] text-[var(--afi-green)]",
-                          st.n === current && "border-[var(--afi-blue)] bg-[var(--afi-blue-strong)] text-white",
+                          st.n === current &&
+                            "border-[var(--afi-blue)] bg-[var(--afi-blue-strong)] text-white",
                         )}
                       >
-                        {done ? <Check size={12} aria-label="concluído" /> : String(st.n).padStart(2, "0")}
+                        {done ? (
+                          <Check size={12} aria-label="concluído" />
+                        ) : (
+                          String(st.n).padStart(2, "0")
+                        )}
                       </span>
                       <span className="min-w-0 flex-1 truncate">{st.curto}</span>
-                      {locked ? <Lock size={11} aria-label="bloqueado por pré-requisito" className="text-[var(--afi-dim)]" /> : null}
+                      {locked ? (
+                        <Lock
+                          size={11}
+                          aria-label="bloqueado por pré-requisito"
+                          className="text-[var(--afi-dim)]"
+                        />
+                      ) : null}
                     </button>
                   </li>
                 );
@@ -153,7 +172,9 @@ function SidebarBody({ current, onDone }: { current: number | string; onDone?: (
   return (
     <div className="flex h-full flex-col">
       <div className="flex items-center gap-2 px-4 py-4">
-        <div className="grid h-8 w-8 place-items-center rounded-lg bg-[var(--afi-blue-strong)] text-[13px] font-bold">AF</div>
+        <div className="grid h-8 w-8 place-items-center rounded-lg bg-[var(--afi-blue-strong)] text-[13px] font-bold">
+          AF
+        </div>
         <div className="leading-tight">
           <div className="text-[13px] font-semibold">Financial Intelligence</div>
           <div className="text-[11px] text-[var(--afi-muted)]">& Crowdfunding Assessment Hub</div>
@@ -167,7 +188,12 @@ function SidebarBody({ current, onDone }: { current: number | string; onDone?: (
             const active = "page" in item ? current === item.page : false;
             return (
               <li key={item.label}>
-                <button type="button" className="afi-step" aria-current={active ? "page" : undefined} onClick={() => pick(target)}>
+                <button
+                  type="button"
+                  className="afi-step"
+                  aria-current={active ? "page" : undefined}
+                  onClick={() => pick(target)}
+                >
                   <Icon size={15} aria-hidden />
                   {item.label}
                 </button>
@@ -191,17 +217,22 @@ export function AppShell({ current, children }: { current: number | string; chil
   const [userMenu, setUserMenu] = useState(false);
   const status = processStatus(s);
   const notifications = [
-    s.fields.some((f) => f.estado === "Por rever" && f.confianca < 0.75) && "Campos de baixa confiança por rever (passo 06)",
+    s.fields.some((f) => f.estado === "Por rever" && f.confianca < 0.75) &&
+      "Campos de baixa confiança por rever (passo 06)",
     s.mappings.some((m) => m.estado === "Por esclarecer") && "Conta 68.8 por esclarecer (passo 07)",
     !s.histConfirmed && "Dados históricos por confirmar (passo 09)",
-    s.info.some((i) => i.decisao === "Pendente") && "Informação complementar sem decisão (passo 27)",
+    s.info.some((i) => i.decisao === "Pendente") &&
+      "Informação complementar sem decisão (passo 27)",
     !s.decision && "Decisão final pendente (passo 33)",
   ].filter(Boolean) as string[];
 
   return (
     <Tooltip.Provider>
       <div className="afi">
-        <a href="#afi-main" className="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-50 afi-btn">
+        <a
+          href="#afi-main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-50 afi-btn"
+        >
           Saltar para o conteúdo
         </a>
         <aside className="fixed inset-y-0 left-0 z-30 hidden w-[260px] border-r border-[var(--afi-line)] bg-[rgba(6,10,19,.92)] backdrop-blur lg:block">
@@ -216,7 +247,12 @@ export function AppShell({ current, children }: { current: number | string; chil
         <div className="lg:pl-[260px]">
           <header className="sticky top-0 z-20 border-b border-[var(--afi-line)] bg-[rgba(6,10,19,.85)] backdrop-blur">
             <div className="flex flex-wrap items-center gap-2 px-4 py-2.5 md:px-6">
-              <button type="button" className="afi-btn afi-btn-sm lg:hidden" aria-label="Abrir menu" onClick={() => setMenu(true)}>
+              <button
+                type="button"
+                className="afi-btn afi-btn-sm lg:hidden"
+                aria-label="Abrir menu"
+                onClick={() => setMenu(true)}
+              >
                 <Menu size={15} />
               </button>
               <label className="sr-only" htmlFor="afi-company">
@@ -227,7 +263,10 @@ export function AppShell({ current, children }: { current: number | string; chil
                 className="!w-auto max-w-[220px]"
                 value={COMPANY.id}
                 onChange={() => undefined}
-                options={[{ v: COMPANY.id, l: COMPANY.nomeLegal }, ...OTHER_COMPANIES.map((c) => ({ v: c.id, l: `${c.nome} — sem acesso no demo` }))]}
+                options={[
+                  { v: COMPANY.id, l: COMPANY.nomeLegal },
+                  ...OTHER_COMPANIES.map((c) => ({ v: c.id, l: `${c.nome} — sem acesso no demo` })),
+                ]}
               />
               <label className="sr-only" htmlFor="afi-process">
                 Processo
@@ -237,7 +276,9 @@ export function AppShell({ current, children }: { current: number | string; chil
                 className="!w-auto max-w-[180px]"
                 value={s.process.id ?? "novo"}
                 onChange={() => undefined}
-                options={[{ v: s.process.id ?? "novo", l: s.process.id ?? "Sem processo (rascunho)" }]}
+                options={[
+                  { v: s.process.id ?? "novo", l: s.process.id ?? "Sem processo (rascunho)" },
+                ]}
               />
               <StatusBadge status={status} />
               <Badge tone="gray">Versão v0.{s.process.versao}</Badge>
@@ -256,7 +297,12 @@ export function AppShell({ current, children }: { current: number | string; chil
                   onChange={(e) => act({ preview: e.target.value as Preview })}
                   options={PREVIEWS.map((p) => ({ v: p.v, l: `Estado: ${p.l}` }))}
                 />
-                <button type="button" className="afi-btn afi-btn-sm relative" aria-label={`Notificações (${notifications.length})`} onClick={() => setNotif(true)}>
+                <button
+                  type="button"
+                  className="afi-btn afi-btn-sm relative"
+                  aria-label={`Notificações (${notifications.length})`}
+                  onClick={() => setNotif(true)}
+                >
                   <Bell size={15} />
                   {notifications.length ? (
                     <span className="num absolute -right-1 -top-1 grid h-4 min-w-4 place-items-center rounded-full bg-[var(--afi-red)] px-1 text-[10px] font-bold text-white">
@@ -264,8 +310,15 @@ export function AppShell({ current, children }: { current: number | string; chil
                     </span>
                   ) : null}
                 </button>
-                <button type="button" className="afi-btn afi-btn-sm" aria-haspopup="dialog" onClick={() => setUserMenu(true)}>
-                  <span className="grid h-5 w-5 place-items-center rounded-full bg-[var(--afi-panel2)] text-[10px] font-bold">{ROLE_LABEL[s.role][0]}</span>
+                <button
+                  type="button"
+                  className="afi-btn afi-btn-sm"
+                  aria-haspopup="dialog"
+                  onClick={() => setUserMenu(true)}
+                >
+                  <span className="grid h-5 w-5 place-items-center rounded-full bg-[var(--afi-panel2)] text-[10px] font-bold">
+                    {ROLE_LABEL[s.role][0]}
+                  </span>
                   <span className="hidden sm:inline">{ROLE_LABEL[s.role]}</span>
                 </button>
               </div>
@@ -287,14 +340,18 @@ export function AppShell({ current, children }: { current: number | string; chil
           </Drawer>
           <Drawer open={userMenu} onOpenChange={setUserMenu} title="Utilizador e perfil">
             <p className="text-[13px] text-[var(--afi-muted)]">
-              Troque de perfil para ver as permissões de cada papel (segregação de funções). Utilizadores fictícios.
+              Troque de perfil para ver as permissões de cada papel (segregação de funções).
+              Utilizadores fictícios.
             </p>
             <div className="grid gap-1.5">
               {(Object.keys(ROLE_LABEL) as UserRole[]).map((r) => (
                 <button
                   key={r}
                   type="button"
-                  className={cx("afi-btn justify-between", r === s.role && "border-[var(--afi-blue)]")}
+                  className={cx(
+                    "afi-btn justify-between",
+                    r === s.role && "border-[var(--afi-blue)]",
+                  )}
                   aria-pressed={r === s.role}
                   onClick={() => {
                     act({ role: r });
@@ -334,8 +391,8 @@ export function AppShell({ current, children }: { current: number | string; chil
             {children}
           </main>
           <footer className="px-6 pb-6 text-[11.5px] text-[var(--afi-dim)]">
-            Protótipo de wireframe. Dados fictícios para demonstração do wireframe. Nenhuma firma de auditoria, consultora, universidade ou especialista real
-            participou nesta análise.
+            Protótipo de wireframe. Dados fictícios para demonstração do wireframe. Nenhuma firma de
+            auditoria, consultora, universidade ou especialista real participou nesta análise.
           </footer>
         </div>
         {menu ? (

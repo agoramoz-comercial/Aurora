@@ -3,7 +3,15 @@
  * sessionStorage so going back never loses the demo state. Every mutating
  * action can append an AuditEvent (who, when, what, before, after, why).
  */
-import { createContext, useCallback, useContext, useEffect, useMemo, useReducer, type ReactNode } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useReducer,
+  type ReactNode,
+} from "react";
 import type {
   AccountMapping,
   ApprovalDecision,
@@ -87,7 +95,12 @@ export interface HubState {
   stressRun: boolean;
   chairs: CommitteeChair[];
   conflictsDeclared: boolean;
-  committeeConfig: { metodologia: string; materialidade: number; criterios: string; fontes: string };
+  committeeConfig: {
+    metodologia: string;
+    materialidade: number;
+    criterios: string;
+    fontes: string;
+  };
   opinions: CommitteeOpinion[];
   votes: Record<string, Recommendation>;
   funding: FundingStructure;
@@ -160,16 +173,31 @@ export const INITIAL: HubState = {
   },
   checklist: {},
   decision: null,
-  report: { id: "REL-001", tipo: "Crowdfunding", versao: "v1", cenario: "base", idioma: "Português", anexos: ["Demonstrações"], estado: "Rascunho" },
+  report: {
+    id: "REL-001",
+    tipo: "Crowdfunding",
+    versao: "v1",
+    cenario: "base",
+    idioma: "Português",
+    anexos: ["Demonstrações"],
+    estado: "Rascunho",
+  },
   monitoring: false,
   audit: [],
   visited: [1],
   currentStep: 1,
 };
 
-type AuditIn = Omit<AuditEvent, "id" | "quem" | "role" | "quando" | "passo" | "versao"> & { passo?: number };
+type AuditIn = Omit<AuditEvent, "id" | "quem" | "role" | "quando" | "passo" | "versao"> & {
+  passo?: number;
+};
 type Action =
-  | { type: "patch"; patch: Partial<HubState> | ((s: HubState) => Partial<HubState>); audit?: AuditIn; bump?: boolean }
+  | {
+      type: "patch";
+      patch: Partial<HubState> | ((s: HubState) => Partial<HubState>);
+      audit?: AuditIn;
+      bump?: boolean;
+    }
   | { type: "reset" };
 
 const KEY = "afi.hub.v1";
@@ -206,7 +234,11 @@ function load(): HubState {
 
 interface Ctx {
   s: HubState;
-  act: (patch: Partial<HubState> | ((s: HubState) => Partial<HubState>), audit?: AuditIn, bump?: boolean) => void;
+  act: (
+    patch: Partial<HubState> | ((s: HubState) => Partial<HubState>),
+    audit?: AuditIn,
+    bump?: boolean,
+  ) => void;
   reset: () => void;
 }
 const HubCtx = createContext<Ctx | null>(null);
@@ -220,7 +252,10 @@ export function HubProvider({ children }: { children: ReactNode }) {
       /* ignore */
     }
   }, [s]);
-  const act = useCallback<Ctx["act"]>((patch, audit, bump) => dispatch({ type: "patch", patch, audit, bump }), []);
+  const act = useCallback<Ctx["act"]>(
+    (patch, audit, bump) => dispatch({ type: "patch", patch, audit, bump }),
+    [],
+  );
   const reset = useCallback(() => dispatch({ type: "reset" }), []);
   const value = useMemo(() => ({ s, act, reset }), [s, act, reset]);
   return <HubCtx.Provider value={value}>{children}</HubCtx.Provider>;

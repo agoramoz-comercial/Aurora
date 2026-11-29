@@ -8,27 +8,47 @@ export function effectiveDrivers(s: HubState, sc: Scenario, withInfo = true): Sc
   const d = { ...sc.drivers };
   if (!withInfo) return d;
   for (const i of s.info)
-    if (i.efeito && i.decisao === "Aceite" && (i.cenario === "todos" || i.cenario === sc.id)) d[i.efeito.driver] += i.efeito.delta;
+    if (i.efeito && i.decisao === "Aceite" && (i.cenario === "todos" || i.cenario === sc.id))
+      d[i.efeito.driver] += i.efeito.delta;
   return d;
 }
 
-export function modelFor(s: HubState, opts: { scenario?: Scenario["id"]; shock?: Shock; funding?: number; withInfo?: boolean } = {}) {
+export function modelFor(
+  s: HubState,
+  opts: { scenario?: Scenario["id"]; shock?: Shock; funding?: number; withInfo?: boolean } = {},
+) {
   const sc = s.scenarios.find((x) => x.id === (opts.scenario ?? s.scenarioSel))!;
-  return runModel({ drivers: effectiveDrivers(s, sc, opts.withInfo ?? true), shock: opts.shock, funding: opts.funding });
+  return runModel({
+    drivers: effectiveDrivers(s, sc, opts.withInfo ?? true),
+    shock: opts.shock,
+    funding: opts.funding,
+  });
 }
 
 /** Segment revenue reported by the client (2025). Off by 4 200 k MZN until corrected. */
 export function segmentRevenue(s: HubState, rows: YearRow[]) {
   const r = byYear(rows, 2025).receita;
-  return SEGMENTS.map((g, i) => ({ ...g, receita: Math.round(r * g.peso) - (i === 2 && !s.segmentFixed ? 4_200 : 0) }));
+  return SEGMENTS.map((g, i) => ({
+    ...g,
+    receita: Math.round(r * g.peso) - (i === 2 && !s.segmentFixed ? 4_200 : 0),
+  }));
 }
 
 export function reconciliationChecks(s: HubState, rows: YearRow[]): ModelCheck[] {
   const maxAbs = (f: (r: YearRow) => number) => Math.max(...rows.map((r) => Math.abs(f(r))));
-  const seg = segmentRevenue(s, rows).reduce((a, g) => a + g.receita, 0) - byYear(rows, 2025).receita;
+  const seg =
+    segmentRevenue(s, rows).reduce((a, g) => a + g.receita, 0) - byYear(rows, 2025).receita;
   const inv = s.fields.find((f) => f.id === "X8")!;
   const invDiff = inv.valor - Math.round(byYear(rows, 2025).inventario / 1000) * 1000;
-  const mk = (id: string, nome: string, formula: string, diferenca: number, tol: number, severidade: ModelCheck["severidade"], origem: string): ModelCheck => ({
+  const mk = (
+    id: string,
+    nome: string,
+    formula: string,
+    diferenca: number,
+    tol: number,
+    severidade: ModelCheck["severidade"],
+    origem: string,
+  ): ModelCheck => ({
     id,
     nome,
     formula,
@@ -40,14 +60,78 @@ export function reconciliationChecks(s: HubState, rows: YearRow[]): ModelCheck[]
     justificado: s.checkJustif[id],
   });
   return [
-    mk("bal", "Balanço reconciliado", "Ativo = Passivo + Capital próprio", maxAbs((r) => r.totalAtivo - r.totalPassivoCapital), 1, "Crítica", "Balanço 2023–2030"),
-    mk("dr", "Resultados", "Receita − custos = Resultado líquido", maxAbs((r) => r.receita - r.cogs - r.opex - r.da - r.juros - r.impostos - r.resultadoLiquido), 1, "Crítica", "DR 2023–2030"),
-    mk("cf", "Cash flow reconciliado", "Caixa inicial + fluxos = Caixa final", maxAbs((r) => r.caixaInicial + r.cfo + r.cfi + r.cff - r.caixaFinal), 1, "Crítica", "Cash flow 2023–2030"),
-    mk("cfbs", "Caixa final = balanço", "Caixa final (CF) = Caixa (Balanço)", maxAbs((r) => r.caixaFinal - r.caixa), 1, "Crítica", "CF × Balanço"),
-    mk("seg", "Segmentos = consolidado", "Σ receita dos segmentos = Receita", seg, 500, "Alta", "Mapa de vendas por segmento 2025"),
-    mk("inv", "Inventário: extração = balancete", "Inventários (D01 p.13) = conta 32 (D04)", invDiff, 1_000, "Crítica", "D01 p.13 × D04"),
-    mk("per", "Períodos não sobrepostos", "Fim(t) < Início(t+1)", 0, 0, "Média", "Metadados dos documentos"),
-    mk("moe", "Moeda e unidade definidas", "Moeda = MZN · Unidade = milhares", 0, 0, "Média", "Metadados"),
+    mk(
+      "bal",
+      "Balanço reconciliado",
+      "Ativo = Passivo + Capital próprio",
+      maxAbs((r) => r.totalAtivo - r.totalPassivoCapital),
+      1,
+      "Crítica",
+      "Balanço 2023–2030",
+    ),
+    mk(
+      "dr",
+      "Resultados",
+      "Receita − custos = Resultado líquido",
+      maxAbs((r) => r.receita - r.cogs - r.opex - r.da - r.juros - r.impostos - r.resultadoLiquido),
+      1,
+      "Crítica",
+      "DR 2023–2030",
+    ),
+    mk(
+      "cf",
+      "Cash flow reconciliado",
+      "Caixa inicial + fluxos = Caixa final",
+      maxAbs((r) => r.caixaInicial + r.cfo + r.cfi + r.cff - r.caixaFinal),
+      1,
+      "Crítica",
+      "Cash flow 2023–2030",
+    ),
+    mk(
+      "cfbs",
+      "Caixa final = balanço",
+      "Caixa final (CF) = Caixa (Balanço)",
+      maxAbs((r) => r.caixaFinal - r.caixa),
+      1,
+      "Crítica",
+      "CF × Balanço",
+    ),
+    mk(
+      "seg",
+      "Segmentos = consolidado",
+      "Σ receita dos segmentos = Receita",
+      seg,
+      500,
+      "Alta",
+      "Mapa de vendas por segmento 2025",
+    ),
+    mk(
+      "inv",
+      "Inventário: extração = balancete",
+      "Inventários (D01 p.13) = conta 32 (D04)",
+      invDiff,
+      1_000,
+      "Crítica",
+      "D01 p.13 × D04",
+    ),
+    mk(
+      "per",
+      "Períodos não sobrepostos",
+      "Fim(t) < Início(t+1)",
+      0,
+      0,
+      "Média",
+      "Metadados dos documentos",
+    ),
+    mk(
+      "moe",
+      "Moeda e unidade definidas",
+      "Moeda = MZN · Unidade = milhares",
+      0,
+      0,
+      "Média",
+      "Metadados",
+    ),
   ];
 }
 
@@ -58,10 +142,22 @@ export function valuationChecks(s: HubState, rows: YearRow[]) {
   const r25 = byYear(rows, 2025);
   const probs = s.scenarios.reduce((a, x) => a + x.probabilidade, 0);
   return [
-    { nome: "Lucro bruto = Receita − COGS", ok: Math.abs(r25.lucroBruto - (r25.receita - r25.cogs)) < 1 },
-    { nome: "EBIT = Lucro bruto − OpEx − D&A", ok: Math.abs(r25.ebit - (r25.lucroBruto - r25.opex - r25.da)) < 1 },
-    { nome: "Dívida líquida = Dívida − Caixa", ok: Math.abs(d.dividaLiquida - (r25.divida - r25.caixa)) < 1 },
-    { nome: "EV reconciliado (Σ PV + PV terminal)", ok: d.ok && Math.abs(d.ev - (d.fcff.reduce((a, f) => a + f.pv, 0) + d.pvTv)) < 1 },
+    {
+      nome: "Lucro bruto = Receita − COGS",
+      ok: Math.abs(r25.lucroBruto - (r25.receita - r25.cogs)) < 1,
+    },
+    {
+      nome: "EBIT = Lucro bruto − OpEx − D&A",
+      ok: Math.abs(r25.ebit - (r25.lucroBruto - r25.opex - r25.da)) < 1,
+    },
+    {
+      nome: "Dívida líquida = Dívida − Caixa",
+      ok: Math.abs(d.dividaLiquida - (r25.divida - r25.caixa)) < 1,
+    },
+    {
+      nome: "EV reconciliado (Σ PV + PV terminal)",
+      ok: d.ok && Math.abs(d.ev - (d.fcff.reduce((a, f) => a + f.pv, 0) + d.pvTv)) < 1,
+    },
     { nome: "Pesos dívida + capital = 100%", ok: w.pesosOk },
     { nome: "Crescimento terminal < WACC", ok: s.g < w.wacc },
     { nome: "Sensibilidade sem NaN ou infinito", ok: sens.flat().every((v) => Number.isFinite(v)) },
@@ -70,7 +166,8 @@ export function valuationChecks(s: HubState, rows: YearRow[]) {
 }
 
 export const REQUIRED_CHAIRS = ["C1", "C2", "C7", "C10", "C12"];
-export const votingChairs = (s: HubState) => s.chairs.filter((c) => c.ativa && !c.conflito && c.id !== "C12");
+export const votingChairs = (s: HubState) =>
+  s.chairs.filter((c) => c.ativa && !c.conflito && c.id !== "C12");
 
 export const CHECKLIST = [
   "Identidade confirmada",
@@ -120,7 +217,9 @@ export function gate(n: number, s: HubState): Gate {
     case 3:
       return s.process.id ? { ok: true } : no("Guarde o processo para criar o identificador.");
     case 4:
-      return s.docs.some((d) => d.categoria === "Financeiros") ? { ok: true } : no("Carregue pelo menos um documento financeiro.");
+      return s.docs.some((d) => d.categoria === "Financeiros")
+        ? { ok: true }
+        : no("Carregue pelo menos um documento financeiro.");
     case 5:
       return s.processed ? { ok: true } : no("Execute o processamento dos documentos.");
     case 6: {
@@ -129,12 +228,18 @@ export function gate(n: number, s: HubState): Gate {
       return s.extractionConfirmed ? { ok: true } : no("Confirme a extração.");
     }
     case 7: {
-      const pend = s.mappings.filter((m) => m.estado === "Por esclarecer" || !m.contaNormalizada && m.estado !== "Excluída").length;
+      const pend = s.mappings.filter(
+        (m) => m.estado === "Por esclarecer" || (!m.contaNormalizada && m.estado !== "Excluída"),
+      ).length;
       return pend ? no(`${pend} conta(s) por mapear ou esclarecer.`) : { ok: true };
     }
     case 8: {
-      const f = reconciliationChecks(s, modelFor(s)).filter((c) => !c.ok && !c.justificado && (c.severidade === "Crítica" || c.severidade === "Alta"));
-      return f.length ? no(`${f.length} check(s) crítico/alto por corrigir ou justificar.`) : { ok: true };
+      const f = reconciliationChecks(s, modelFor(s)).filter(
+        (c) => !c.ok && !c.justificado && (c.severidade === "Crítica" || c.severidade === "Alta"),
+      );
+      return f.length
+        ? no(`${f.length} check(s) crítico/alto por corrigir ou justificar.`)
+        : { ok: true };
     }
     case 9:
       return s.histConfirmed ? { ok: true } : no("Confirme os dados históricos.");
@@ -152,7 +257,9 @@ export function gate(n: number, s: HubState): Gate {
       return t === 100 ? { ok: true } : no(`As probabilidades somam ${t}% (devem somar 100%).`);
     }
     case 25:
-      return s.g < wacc(s.waccIn).wacc ? { ok: true } : no("Crescimento terminal ≥ WACC: DCF bloqueado.");
+      return s.g < wacc(s.waccIn).wacc
+        ? { ok: true }
+        : no("Crescimento terminal ≥ WACC: DCF bloqueado.");
     case 27: {
       const p = s.info.filter((i) => i.decisao === "Pendente").length;
       return p ? no(`${p} registo(s) de informação sem decisão.`) : { ok: true };
@@ -172,7 +279,9 @@ export function gate(n: number, s: HubState): Gate {
       return semVoto ? no(`${semVoto} voto(s) por registar.`) : { ok: true };
     }
     case 32:
-      return s.funding.minimo <= s.funding.maximo && s.funding.minimo > 0 ? { ok: true } : no("Montante mínimo deve ser > 0 e ≤ máximo.");
+      return s.funding.minimo <= s.funding.maximo && s.funding.minimo > 0
+        ? { ok: true }
+        : no("Montante mínimo deve ser > 0 e ≤ máximo.");
     case 33:
       return s.decision ? { ok: true } : no("Registe a decisão humana.");
     default:

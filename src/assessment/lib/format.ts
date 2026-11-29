@@ -8,7 +8,8 @@ const bad = (n: number) => !Number.isFinite(n);
 export const k = (n: number) => (bad(n) ? "—" : nf0.format(Math.round(n)));
 /** Thousands of MZN shown in millions with unit: «868,0 M MZN». */
 export const mzn = (n: number) => (bad(n) ? "—" : `${nf1.format(n / 1000)} M MZN`);
-export const pct = (n: number, d = 1) => (bad(n) ? "—" : `${d === 2 ? nf2.format(n) : nf1.format(n)}%`);
+export const pct = (n: number, d = 1) =>
+  bad(n) ? "—" : `${d === 2 ? nf2.format(n) : nf1.format(n)}%`;
 export const x = (n: number) => (bad(n) ? "—" : `${nf2.format(n)}x`);
 export const days = (n: number) => (bad(n) ? "—" : `${nf0.format(Math.round(n))} dias`);
 export const n0 = (n: number) => (bad(n) ? "—" : nf0.format(n));

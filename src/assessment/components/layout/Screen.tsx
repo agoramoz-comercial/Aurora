@@ -6,7 +6,16 @@
  * data source, confidence and change log.
  */
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
-import { ArrowLeft, ArrowRight, ChevronRight, HelpCircle, History, KeyRound, ShieldCheck, type LucideIcon } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  ChevronRight,
+  HelpCircle,
+  History,
+  KeyRound,
+  ShieldCheck,
+  type LucideIcon,
+} from "lucide-react";
 import { STEPS, access, stepByN, type Access } from "../../domain/steps";
 import { firstBlockedBefore, gate } from "../../domain/derived";
 import { useHub, type HubState } from "../../hooks/useHub";
@@ -34,10 +43,22 @@ const ScreenCtx = createContext<{ ro: boolean; acc: Access }>({ ro: false, acc: 
 /** ro = read-only for the current role on this step. */
 export const useScreen = () => useContext(ScreenCtx);
 
-function ActionButton({ a, variant, ro }: { a: ScreenAction; variant: "primary" | "default"; ro: boolean }) {
+function ActionButton({
+  a,
+  variant,
+  ro,
+}: {
+  a: ScreenAction;
+  variant: "primary" | "default";
+  ro: boolean;
+}) {
   const [open, setOpen] = useState(false);
   const disabled = ro || a.disabled;
-  const reason = ro ? "Sem permissão de edição para este perfil." : a.disabled ? a.disabledReason : undefined;
+  const reason = ro
+    ? "Sem permissão de edição para este perfil."
+    : a.disabled
+      ? a.disabledReason
+      : undefined;
   return (
     <>
       <Btn
@@ -92,15 +113,35 @@ function PermissionsTable({ n }: { n: number }) {
   );
 }
 
-function PreviewState({ p, children, retry }: { p: HubState["preview"]; children: ReactNode; retry: () => void }) {
+function PreviewState({
+  p,
+  children,
+  retry,
+}: {
+  p: HubState["preview"];
+  children: ReactNode;
+  retry: () => void;
+}) {
   switch (p) {
     case "carregamento":
       return <Skeleton rows={6} />;
     case "vazio":
-      return <EmptyState title="Ainda não há dados neste passo" text="Quando os passos anteriores forem concluídos, a informação aparece aqui." />;
+      return (
+        <EmptyState
+          title="Ainda não há dados neste passo"
+          text="Quando os passos anteriores forem concluídos, a informação aparece aqui."
+        />
+      );
     case "erro":
       return (
-        <Banner kind="error" action={<Btn size="sm" onClick={retry}>Tentar de novo</Btn>}>
+        <Banner
+          kind="error"
+          action={
+            <Btn size="sm" onClick={retry}>
+              Tentar de novo
+            </Btn>
+          }
+        >
           Não foi possível carregar este passo (erro simulado). Nenhum dado foi alterado.
         </Banner>
       );
@@ -109,11 +150,30 @@ function PreviewState({ p, children, retry }: { p: HubState["preview"]; children
     default:
       return (
         <>
-          {p === "bloqueado" ? <Banner kind="lock">Processo bloqueado por Risco e compliance (simulado). Só leitura até ser desbloqueado.</Banner> : null}
-          {p === "insuficiente" ? <Banner kind="warn">Informação insuficiente: faltam documentos críticos para concluir este passo.</Banner> : null}
-          {p === "baixaConfianca" ? <Banner kind="warn">Baixa confiança: parte dos dados tem confiança inferior a 75% e requer revisão humana.</Banner> : null}
+          {p === "bloqueado" ? (
+            <Banner kind="lock">
+              Processo bloqueado por Risco e compliance (simulado). Só leitura até ser desbloqueado.
+            </Banner>
+          ) : null}
+          {p === "insuficiente" ? (
+            <Banner kind="warn">
+              Informação insuficiente: faltam documentos críticos para concluir este passo.
+            </Banner>
+          ) : null}
+          {p === "baixaConfianca" ? (
+            <Banner kind="warn">
+              Baixa confiança: parte dos dados tem confiança inferior a 75% e requer revisão humana.
+            </Banner>
+          ) : null}
           {p === "desatualizada" ? (
-            <Banner kind="warn" action={<Btn size="sm" onClick={retry}>Carregar versão atual</Btn>}>
+            <Banner
+              kind="warn"
+              action={
+                <Btn size="sm" onClick={retry}>
+                  Carregar versão atual
+                </Btn>
+              }
+            >
               Está a ver uma versão desatualizada. Outro utilizador gravou uma versão mais recente.
             </Banner>
           ) : null}
@@ -122,15 +182,21 @@ function PreviewState({ p, children, retry }: { p: HubState["preview"]; children
               kind="info"
               action={
                 <span className="flex gap-2">
-                  <Btn size="sm" onClick={retry}>Descartar</Btn>
-                  <Btn size="sm" variant="primary" onClick={retry}>Guardar</Btn>
+                  <Btn size="sm" onClick={retry}>
+                    Descartar
+                  </Btn>
+                  <Btn size="sm" variant="primary" onClick={retry}>
+                    Guardar
+                  </Btn>
                 </span>
               }
             >
               Tem alterações não guardadas neste passo.
             </Banner>
           ) : null}
-          <div className={p === "bloqueado" ? "pointer-events-none opacity-60" : undefined}>{children}</div>
+          <div className={p === "bloqueado" ? "pointer-events-none opacity-60" : undefined}>
+            {children}
+          </div>
         </>
       );
   }
@@ -143,7 +209,8 @@ function NoAccess({ edit }: { edit?: UserRole }) {
       <KeyRound size={28} aria-hidden className="text-[var(--afi-dim)]" />
       <p className="mt-3 font-semibold">Sem permissão</p>
       <p className="mt-1 max-w-md text-[13px] text-[var(--afi-muted)]">
-        O perfil «{ROLE_LABEL[s.role]}» não tem acesso a este passo (princípio do menor privilégio). Troque de perfil no menu do utilizador para rever a matriz.
+        O perfil «{ROLE_LABEL[s.role]}» não tem acesso a este passo (princípio do menor privilégio).
+        Troque de perfil no menu do utilizador para rever a matriz.
       </p>
       {edit ? (
         <Btn className="mt-4" onClick={() => act({ role: edit })}>
@@ -186,7 +253,10 @@ export function Screen({
   const events = s.audit.filter((e) => e.passo === n);
 
   useEffect(() => {
-    act((st) => ({ currentStep: n, visited: st.visited.includes(n) ? st.visited : [...st.visited, n] }));
+    act((st) => ({
+      currentStep: n,
+      visited: st.visited.includes(n) ? st.visited : [...st.visited, n],
+    }));
     setLoading(true);
     const t = setTimeout(() => setLoading(false), 220);
     window.scrollTo({ top: 0 });
@@ -208,7 +278,10 @@ export function Screen({
   return (
     <ScreenCtx.Provider value={{ ro, acc }}>
       <div className="afi-fade mx-auto max-w-[1440px]">
-        <nav aria-label="Breadcrumb" className="mb-2 flex flex-wrap items-center gap-1 text-[12px] text-[var(--afi-muted)]">
+        <nav
+          aria-label="Breadcrumb"
+          className="mb-2 flex flex-wrap items-center gap-1 text-[12px] text-[var(--afi-muted)]"
+        >
           <span>Processos</span>
           <ChevronRight size={12} aria-hidden />
           <span>{s.process.id ?? "Novo processo"}</span>
@@ -242,7 +315,8 @@ export function Screen({
               <DemoBadge />
               <span className="inline-flex items-center gap-1 text-[12px] text-[var(--afi-muted)]">
                 <ShieldCheck size={13} aria-hidden />
-                {ROLE_LABEL[s.role]}: {acc === "editar" ? "pode editar" : acc === "ver" ? "só leitura" : "sem acesso"}
+                {ROLE_LABEL[s.role]}:{" "}
+                {acc === "editar" ? "pode editar" : acc === "ver" ? "só leitura" : "sem acesso"}
               </span>
             </div>
           </div>
@@ -258,9 +332,17 @@ export function Screen({
 
         {blockedAt && n > 1 ? (
           <div className="mt-3">
-            <Banner kind="warn" action={<Btn size="sm" onClick={() => go(blockedAt)}>Ir ao passo {blockedAt}</Btn>}>
-              Pré-requisito em falta no passo {blockedAt} ({stepByN(blockedAt)!.titulo}): {gate(blockedAt, s).motivo} Está a rever este ecrã em modo
-              wireframe; os resultados não estão validados.
+            <Banner
+              kind="warn"
+              action={
+                <Btn size="sm" onClick={() => go(blockedAt)}>
+                  Ir ao passo {blockedAt}
+                </Btn>
+              }
+            >
+              Pré-requisito em falta no passo {blockedAt} ({stepByN(blockedAt)!.titulo}):{" "}
+              {gate(blockedAt, s).motivo} Está a rever este ecrã em modo wireframe; os resultados
+              não estão validados.
             </Banner>
           </div>
         ) : null}
@@ -269,24 +351,48 @@ export function Screen({
             <Banner
               kind="lock"
               action={
-                <Btn size="sm" onClick={() => act({ role: meta.editar[0]! }, { tipo: "Edição", oQue: `Perfil de demonstração alterado para ${ROLE_LABEL[meta.editar[0]!]}` })}>
+                <Btn
+                  size="sm"
+                  onClick={() =>
+                    act(
+                      { role: meta.editar[0]! },
+                      {
+                        tipo: "Edição",
+                        oQue: `Perfil de demonstração alterado para ${ROLE_LABEL[meta.editar[0]!]}`,
+                      },
+                    )
+                  }
+                >
                   Mudar para «{ROLE_LABEL[meta.editar[0]!]}» (demo)
                 </Btn>
               }
             >
-              Só leitura para o perfil «{ROLE_LABEL[s.role]}». Quem edita este passo: {meta.editar.map((r) => ROLE_LABEL[r]).join(", ")}.
+              Só leitura para o perfil «{ROLE_LABEL[s.role]}». Quem edita este passo:{" "}
+              {meta.editar.map((r) => ROLE_LABEL[r]).join(", ")}.
             </Banner>
           </div>
         ) : null}
 
         <div className={aside ? "mt-4 grid gap-4 xl:grid-cols-[minmax(0,1fr)_320px]" : "mt-4"}>
           <div className="min-w-0 space-y-4">
-            {acc === "nenhum" ? <NoAccess edit={meta.editar[0]} /> : loading ? <Skeleton rows={5} /> : <PreviewState p={s.preview} retry={() => act({ preview: "normal" })}>{children}</PreviewState>}
+            {acc === "nenhum" ? (
+              <NoAccess edit={meta.editar[0]} />
+            ) : loading ? (
+              <Skeleton rows={5} />
+            ) : (
+              <PreviewState p={s.preview} retry={() => act({ preview: "normal" })}>
+                {children}
+              </PreviewState>
+            )}
           </div>
-          {aside && acc !== "nenhum" ? <aside aria-label="Painel contextual" className="space-y-3">{aside}</aside> : null}
+          {aside && acc !== "nenhum" ? (
+            <aside aria-label="Painel contextual" className="space-y-3">
+              {aside}
+            </aside>
+          ) : null}
         </div>
 
-        <div className="sticky bottom-0 z-10 mt-6 border-t border-[var(--afi-line)] bg-[rgba(6,10,19,.9)] py-3 backdrop-blur">
+        <div className="bottom-0 z-10 mt-6 border-t md:sticky border-[var(--afi-line)] bg-[rgba(6,10,19,.9)] py-3 backdrop-blur">
           <div className="flex flex-wrap items-center gap-2">
             <Btn icon={ArrowLeft} disabled={n === 1} onClick={() => go(n - 1)}>
               Anterior
@@ -299,7 +405,11 @@ export function Screen({
             </div>
           </div>
           {!g.ok ? (
-            <p id="afi-gate" className="mt-2 text-right text-[12px] text-[var(--afi-amber)]" role="status">
+            <p
+              id="afi-gate"
+              className="mt-2 text-right text-[12px] text-[var(--afi-amber)]"
+              role="status"
+            >
               Avanço bloqueado: {g.motivo}
             </p>
           ) : null}

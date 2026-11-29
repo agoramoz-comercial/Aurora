@@ -35,9 +35,39 @@ interface YearDrivers {
 }
 
 const HIST: Record<number, YearDrivers> = {
-  2023: { rev: 720_000, gm: 0.31, opex: 0.172, capex: 0.05, dso: 47, dio: 62, dpo: 45, newDebt: 50_000, amort: 40_000 },
-  2024: { rev: 805_000, gm: 0.302, opex: 0.174, capex: 0.055, dso: 58, dio: 66, dpo: 44, newDebt: 60_000, amort: 40_000 },
-  2025: { rev: 868_000, gm: 0.291, opex: 0.176, capex: 0.045, dso: 71, dio: 70, dpo: 41, newDebt: 40_000, amort: 40_000 },
+  2023: {
+    rev: 720_000,
+    gm: 0.31,
+    opex: 0.172,
+    capex: 0.05,
+    dso: 47,
+    dio: 62,
+    dpo: 45,
+    newDebt: 50_000,
+    amort: 40_000,
+  },
+  2024: {
+    rev: 805_000,
+    gm: 0.302,
+    opex: 0.174,
+    capex: 0.055,
+    dso: 58,
+    dio: 66,
+    dpo: 44,
+    newDebt: 60_000,
+    amort: 40_000,
+  },
+  2025: {
+    rev: 868_000,
+    gm: 0.291,
+    opex: 0.176,
+    capex: 0.045,
+    dso: 71,
+    dio: 70,
+    dpo: 41,
+    newDebt: 40_000,
+    amort: 40_000,
+  },
 };
 
 const OPEN = { cash: 95_000, ar: 82_000, inv: 80_000, ppe: 300_000, ap: 58_000, debt: 210_000 };
@@ -48,21 +78,45 @@ export const SCENARIOS: Scenario[] = [
     nome: "Conservador",
     probabilidade: 25,
     bloqueado: false,
-    drivers: { crescimento: 3, margemBruta: 28.5, opexPct: 18, capexPct: 4, dso: 70, dio: 72, dpo: 42 },
+    drivers: {
+      crescimento: 3,
+      margemBruta: 28.5,
+      opexPct: 18,
+      capexPct: 4,
+      dso: 70,
+      dio: 72,
+      dpo: 42,
+    },
   },
   {
     id: "base",
     nome: "Base",
     probabilidade: 50,
     bloqueado: false,
-    drivers: { crescimento: 8, margemBruta: 30, opexPct: 17.2, capexPct: 5, dso: 60, dio: 66, dpo: 45 },
+    drivers: {
+      crescimento: 8,
+      margemBruta: 30,
+      opexPct: 17.2,
+      capexPct: 5,
+      dso: 60,
+      dio: 66,
+      dpo: 45,
+    },
   },
   {
     id: "otimista",
     nome: "Otimista",
     probabilidade: 25,
     bloqueado: false,
-    drivers: { crescimento: 12, margemBruta: 31.5, opexPct: 16.8, capexPct: 6, dso: 52, dio: 60, dpo: 50 },
+    drivers: {
+      crescimento: 12,
+      margemBruta: 31.5,
+      opexPct: 16.8,
+      capexPct: 6,
+      dso: 52,
+      dio: 60,
+      dpo: 50,
+    },
   },
 ];
 
@@ -130,7 +184,11 @@ export function runModel(input: ModelInput): YearRow[] {
   const s = input.shock ?? {};
   const d = input.drivers;
   const rows: YearRow[] = [];
-  let prev = { ...OPEN, equity: OPEN.cash + OPEN.ar + OPEN.inv + OPEN.ppe - OPEN.ap - OPEN.debt, rev: 0 };
+  let prev = {
+    ...OPEN,
+    equity: OPEN.cash + OPEN.ar + OPEN.inv + OPEN.ppe - OPEN.ap - OPEN.debt,
+    rev: 0,
+  };
   for (const ano of YEARS) {
     const h = HIST[ano];
     const proj = !h;
@@ -224,7 +282,16 @@ export function runModel(input: ModelInput): YearRow[] {
       dio,
       dpo,
     });
-    prev = { cash: caixaFinal, ar: clientes, inv: inventario, ppe, ap: fornecedores, debt: divida, equity: capitalProprio, rev: receita };
+    prev = {
+      cash: caixaFinal,
+      ar: clientes,
+      inv: inventario,
+      ppe,
+      ap: fornecedores,
+      debt: divida,
+      equity: capitalProprio,
+      rev: receita,
+    };
   }
   return rows;
 }
@@ -285,7 +352,10 @@ export const cagr = (rows: YearRow[], a: number, b: number) =>
 
 /** Funding need: cash shortfall against a minimum cash buffer of 5% of revenue. */
 export function fundingNeed(rows: YearRow[]) {
-  return Math.max(0, ...rows.filter((r) => r.ano >= 2026).map((r) => 0.05 * r.receita - r.caixaFinal));
+  return Math.max(
+    0,
+    ...rows.filter((r) => r.ano >= 2026).map((r) => 0.05 * r.receita - r.caixaFinal),
+  );
 }
 
 /* --------------------------------------------------------------- valuation */
@@ -299,12 +369,25 @@ export interface WaccInput {
   wd: number;
   we: number;
 }
-export const WACC_BASE: WaccInput = { rf: 12.5, erp: 6.5, beta: 1.1, crp: 4, kd: 18, wd: 40, we: 60 };
+export const WACC_BASE: WaccInput = {
+  rf: 12.5,
+  erp: 6.5,
+  beta: 1.1,
+  crp: 4,
+  kd: 18,
+  wd: 40,
+  we: 60,
+};
 
 export function wacc(w: WaccInput) {
   const ke = w.rf + w.beta * w.erp + w.crp;
   const kdNet = w.kd * (1 - TAX);
-  return { ke, kdNet, wacc: (w.we / 100) * ke + (w.wd / 100) * kdNet, pesosOk: Math.abs(w.wd + w.we - 100) < 1e-9 };
+  return {
+    ke,
+    kdNet,
+    wacc: (w.we / 100) * ke + (w.wd / 100) * kdNet,
+    pesosOk: Math.abs(w.wd + w.we - 100) < 1e-9,
+  };
 }
 
 export interface Dcf {

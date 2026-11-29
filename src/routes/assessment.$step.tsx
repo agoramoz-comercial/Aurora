@@ -1,7 +1,9 @@
 import { Suspense, lazy } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 
-const AssessmentApp = lazy(() => import("@/assessment/app/AssessmentApp").then((m) => ({ default: m.AssessmentApp })));
+const AssessmentApp = lazy(() =>
+  import("@/assessment/app/AssessmentApp").then((m) => ({ default: m.AssessmentApp })),
+);
 
 export const Route = createFileRoute("/assessment/$step")({
   component: AssessmentRoute,

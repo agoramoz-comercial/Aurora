@@ -1,8 +1,24 @@
 /** Reusable primitives: buttons, cards, fields, tables, tabs, modal, drawer, tooltip, states. */
 import * as Dialog from "@radix-ui/react-dialog";
 import * as Tooltip from "@radix-ui/react-tooltip";
-import { AlertTriangle, CheckCircle2, Info, Inbox, Lock, X as XIcon, XCircle, type LucideIcon } from "lucide-react";
-import { useId, useState, type ReactNode, type ButtonHTMLAttributes, type InputHTMLAttributes, type SelectHTMLAttributes } from "react";
+import {
+  AlertTriangle,
+  CheckCircle2,
+  Info,
+  Inbox,
+  Lock,
+  X as XIcon,
+  XCircle,
+  type LucideIcon,
+} from "lucide-react";
+import {
+  useId,
+  useState,
+  type ReactNode,
+  type ButtonHTMLAttributes,
+  type InputHTMLAttributes,
+  type SelectHTMLAttributes,
+} from "react";
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
 
@@ -14,12 +30,21 @@ export function Btn({
   className,
   children,
   ...p
-}: ButtonHTMLAttributes<HTMLButtonElement> & { variant?: BtnVariant; size?: "sm"; icon?: LucideIcon }) {
+}: ButtonHTMLAttributes<HTMLButtonElement> & {
+  variant?: BtnVariant;
+  size?: "sm";
+  icon?: LucideIcon;
+}) {
   return (
     <button
       type="button"
       {...p}
-      className={cx("afi-btn", variant !== "default" && `afi-btn-${variant}`, size === "sm" && "afi-btn-sm", className)}
+      className={cx(
+        "afi-btn",
+        variant !== "default" && `afi-btn-${variant}`,
+        size === "sm" && "afi-btn-sm",
+        className,
+      )}
     >
       {Icon ? <Icon size={size === "sm" ? 13 : 15} aria-hidden /> : null}
       {children}
@@ -27,7 +52,19 @@ export function Btn({
   );
 }
 
-export function Card({ title, actions, children, className, bodyClass }: { title?: ReactNode; actions?: ReactNode; children: ReactNode; className?: string; bodyClass?: string }) {
+export function Card({
+  title,
+  actions,
+  children,
+  className,
+  bodyClass,
+}: {
+  title?: ReactNode;
+  actions?: ReactNode;
+  children: ReactNode;
+  className?: string;
+  bodyClass?: string;
+}) {
   return (
     <section className={cx("afi-card", className)}>
       {title ? (
@@ -42,7 +79,17 @@ export function Card({ title, actions, children, className, bodyClass }: { title
 }
 
 export type Tone = "blue" | "green" | "amber" | "red" | "violet" | "gray";
-export function Badge({ tone = "gray", children, icon: Icon, title }: { tone?: Tone; children: ReactNode; icon?: LucideIcon; title?: string }) {
+export function Badge({
+  tone = "gray",
+  children,
+  icon: Icon,
+  title,
+}: {
+  tone?: Tone;
+  children: ReactNode;
+  icon?: LucideIcon;
+  title?: string;
+}) {
   return (
     <span className={cx("afi-badge", `afi-b-${tone}`)} title={title}>
       {Icon ? <Icon size={11} aria-hidden /> : null}
@@ -70,10 +117,19 @@ export function Field({
     <div>
       <label htmlFor={id} className="afi-label">
         {label}
-        {required ? <span aria-hidden className="text-[var(--afi-red)]"> *</span> : null}
+        {required ? (
+          <span aria-hidden className="text-[var(--afi-red)]">
+            {" "}
+            *
+          </span>
+        ) : null}
         {required ? <span className="sr-only"> (obrigatório)</span> : null}
       </label>
-      {children({ id, "aria-invalid": !!error, "aria-describedby": error || hint ? eid : undefined })}
+      {children({
+        id,
+        "aria-invalid": !!error,
+        "aria-describedby": error || hint ? eid : undefined,
+      })}
       {error ? (
         <p id={eid} className="afi-err" role="alert">
           {error}
@@ -87,8 +143,13 @@ export function Field({
   );
 }
 
-export const Input = (p: InputHTMLAttributes<HTMLInputElement>) => <input {...p} className={cx("afi-input", p.className)} />;
-export function Select({ options, ...p }: SelectHTMLAttributes<HTMLSelectElement> & { options: (string | { v: string; l: string })[] }) {
+export const Input = (p: InputHTMLAttributes<HTMLInputElement>) => (
+  <input {...p} className={cx("afi-input", p.className)} />
+);
+export function Select({
+  options,
+  ...p
+}: SelectHTMLAttributes<HTMLSelectElement> & { options: (string | { v: string; l: string })[] }) {
   return (
     <select {...p} className={cx("afi-select", p.className)}>
       {options.map((o) =>
@@ -105,7 +166,9 @@ export function Select({ options, ...p }: SelectHTMLAttributes<HTMLSelectElement
     </select>
   );
 }
-export const Textarea = (p: React.TextareaHTMLAttributes<HTMLTextAreaElement>) => <textarea rows={3} {...p} className={cx("afi-textarea", p.className)} />;
+export const Textarea = (p: React.TextareaHTMLAttributes<HTMLTextAreaElement>) => (
+  <textarea rows={3} {...p} className={cx("afi-textarea", p.className)} />
+);
 
 export interface Col<T> {
   h: ReactNode;
@@ -179,7 +242,17 @@ export function DataTable<T>({
   );
 }
 
-export function Tabs<T extends string>({ tabs, value, onChange, label }: { tabs: readonly T[]; value: T; onChange: (t: T) => void; label: string }) {
+export function Tabs<T extends string>({
+  tabs,
+  value,
+  onChange,
+  label,
+}: {
+  tabs: readonly T[];
+  value: T;
+  onChange: (t: T) => void;
+  label: string;
+}) {
   return (
     <div role="tablist" aria-label={label} className="afi-tabs">
       {tabs.map((t) => (
@@ -227,14 +300,24 @@ export function Modal({
           <div className="flex items-start justify-between gap-3 border-b border-[var(--afi-line)] px-5 py-4">
             <div>
               <Dialog.Title className="text-[15px] font-semibold">{title}</Dialog.Title>
-              {description ? <Dialog.Description className="mt-1 text-[12.5px] text-[var(--afi-muted)]">{description}</Dialog.Description> : <Dialog.Description className="sr-only">{title}</Dialog.Description>}
+              {description ? (
+                <Dialog.Description className="mt-1 text-[12.5px] text-[var(--afi-muted)]">
+                  {description}
+                </Dialog.Description>
+              ) : (
+                <Dialog.Description className="sr-only">{title}</Dialog.Description>
+              )}
             </div>
             <Dialog.Close className="afi-btn afi-btn-ghost afi-btn-sm" aria-label="Fechar">
               <XIcon size={14} />
             </Dialog.Close>
           </div>
           <div className="space-y-3 px-5 py-4">{children}</div>
-          {footer ? <div className="flex flex-wrap justify-end gap-2 border-t border-[var(--afi-line)] px-5 py-3">{footer}</div> : null}
+          {footer ? (
+            <div className="flex flex-wrap justify-end gap-2 border-t border-[var(--afi-line)] px-5 py-3">
+              {footer}
+            </div>
+          ) : null}
         </Dialog.Content>
       </Dialog.Portal>
     </Dialog.Root>
@@ -301,7 +384,11 @@ export function ConfirmModal({
     >
       {children}
       {requireReason ? (
-        <Field label={reasonLabel} required error={touched && invalid ? "Escreva pelo menos 10 caracteres." : false}>
+        <Field
+          label={reasonLabel}
+          required
+          error={touched && invalid ? "Escreva pelo menos 10 caracteres." : false}
+        >
           {(a) => <Textarea {...a} value={reason} onChange={(e) => setReason(e.target.value)} />}
         </Field>
       ) : null}
@@ -309,7 +396,17 @@ export function ConfirmModal({
   );
 }
 
-export function Drawer({ open, onOpenChange, title, children }: { open: boolean; onOpenChange: (o: boolean) => void; title: string; children: ReactNode }) {
+export function Drawer({
+  open,
+  onOpenChange,
+  title,
+  children,
+}: {
+  open: boolean;
+  onOpenChange: (o: boolean) => void;
+  title: string;
+  children: ReactNode;
+}) {
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Portal>
@@ -345,7 +442,11 @@ export function Tip({ content, children }: { content: ReactNode; children: React
 export function InfoTip({ text, label = "Ajuda" }: { text: ReactNode; label?: string }) {
   return (
     <Tip content={text}>
-      <button type="button" aria-label={label} className="inline-flex align-middle text-[var(--afi-dim)] hover:text-[var(--afi-text)]">
+      <button
+        type="button"
+        aria-label={label}
+        className="inline-flex align-middle text-[var(--afi-dim)] hover:text-[var(--afi-text)]"
+      >
         <Info size={13} />
       </button>
     </Tip>
@@ -354,12 +455,29 @@ export function InfoTip({ text, label = "Ajuda" }: { text: ReactNode; label?: st
 
 const BANNER: Record<"info" | "ok" | "warn" | "error" | "lock", { c: string; i: LucideIcon }> = {
   info: { c: "border-[rgba(96,165,250,.4)] bg-[rgba(96,165,250,.08)] text-[#cfe1ff]", i: Info },
-  ok: { c: "border-[rgba(52,211,153,.4)] bg-[rgba(52,211,153,.08)] text-[#c6f6e3]", i: CheckCircle2 },
-  warn: { c: "border-[rgba(251,191,36,.45)] bg-[rgba(251,191,36,.08)] text-[#fde9b5]", i: AlertTriangle },
-  error: { c: "border-[rgba(248,113,113,.45)] bg-[rgba(248,113,113,.08)] text-[#fecaca]", i: XCircle },
+  ok: {
+    c: "border-[rgba(52,211,153,.4)] bg-[rgba(52,211,153,.08)] text-[#c6f6e3]",
+    i: CheckCircle2,
+  },
+  warn: {
+    c: "border-[rgba(251,191,36,.45)] bg-[rgba(251,191,36,.08)] text-[#fde9b5]",
+    i: AlertTriangle,
+  },
+  error: {
+    c: "border-[rgba(248,113,113,.45)] bg-[rgba(248,113,113,.08)] text-[#fecaca]",
+    i: XCircle,
+  },
   lock: { c: "border-[rgba(148,163,184,.4)] bg-[rgba(148,163,184,.08)] text-[#e2e8f0]", i: Lock },
 };
-export function Banner({ kind = "info", children, action }: { kind?: keyof typeof BANNER; children: ReactNode; action?: ReactNode }) {
+export function Banner({
+  kind = "info",
+  children,
+  action,
+}: {
+  kind?: keyof typeof BANNER;
+  children: ReactNode;
+  action?: ReactNode;
+}) {
   const b = BANNER[kind];
   return (
     <div className={cx("afi-banner", b.c)} role={kind === "error" ? "alert" : "status"}>
@@ -386,7 +504,15 @@ export function Skeleton({ rows = 4 }: { rows?: number }) {
   );
 }
 
-export function EmptyState({ title, text, action }: { title: string; text: string; action?: ReactNode }) {
+export function EmptyState({
+  title,
+  text,
+  action,
+}: {
+  title: string;
+  text: string;
+  action?: ReactNode;
+}) {
   return (
     <div className="grid place-items-center rounded-xl border border-dashed border-[var(--afi-line2)] px-6 py-12 text-center">
       <Inbox size={28} aria-hidden className="text-[var(--afi-dim)]" />
@@ -406,8 +532,20 @@ export function Kv({ k, v }: { k: ReactNode; v: ReactNode }) {
   );
 }
 
-export function Grid({ children, cols = 3, className }: { children: ReactNode; cols?: 2 | 3 | 4; className?: string }) {
-  const c = { 2: "md:grid-cols-2", 3: "md:grid-cols-2 xl:grid-cols-3", 4: "sm:grid-cols-2 xl:grid-cols-4" }[cols];
+export function Grid({
+  children,
+  cols = 3,
+  className,
+}: {
+  children: ReactNode;
+  cols?: 2 | 3 | 4;
+  className?: string;
+}) {
+  const c = {
+    2: "md:grid-cols-2",
+    3: "md:grid-cols-2 xl:grid-cols-3",
+    4: "sm:grid-cols-2 xl:grid-cols-4",
+  }[cols];
   return <div className={cx("grid gap-3", c, className)}>{children}</div>;
 }
 
