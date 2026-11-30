@@ -1,0 +1,1104 @@
+{
+ "collectedAt": "2026-11-30",
+ "items": {
+  "p1": {
+   "analogs": [
+    {
+     "date": "2023-05-24",
+     "label": "Resultados 2023-05-24",
+     "ref": "https://www.sec.gov/Archives/edgar/data/1045810/000104581023000087/0001045810-23-000087-index.htm",
+     "h1": 0.2437,
+     "h2": 0.30231,
+     "path": [
+      0,
+      0.2437,
+      0.27533,
+      0.31348,
+      0.23892,
+      0.30231
+     ]
+    },
+    {
+     "date": "2023-08-23",
+     "label": "Resultados 2023-08-23",
+     "ref": "https://www.sec.gov/Archives/edgar/data/1045810/000104581023000171/0001045810-23-000171-index.htm",
+     "h1": 0.001,
+     "h2": 0.04559,
+     "path": [
+      0,
+      0.001,
+      -0.0233,
+      -0.00596,
+      0.0354,
+      0.04559
+     ]
+    },
+    {
+     "date": "2023-11-21",
+     "label": "Resultados 2023-11-21",
+     "ref": "https://www.sec.gov/Archives/edgar/data/1045810/000104581023000225/0001045810-23-000225-index.htm",
+     "h1": -0.02459,
+     "h2": -0.03612,
+     "path": [
+      0,
+      -0.02459,
+      -0.04341,
+      -0.03408,
+      -0.04251,
+      -0.03612
+     ]
+    },
+    {
+     "date": "2024-02-21",
+     "label": "Resultados 2024-02-21",
+     "ref": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000028/0001045810-24-000028-index.htm",
+     "h1": 0.16401,
+     "h2": 0.15104,
+     "path": [
+      0,
+      0.16401,
+      0.16814,
+      0.17222,
+      0.16642,
+      0.15104
+     ]
+    },
+    {
+     "date": "2024-05-22",
+     "label": "Resultados 2024-05-22",
+     "ref": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000113/0001045810-24-000113-index.htm",
+     "h1": 0.0932,
+     "h2": 0.16377,
+     "path": [
+      0,
+      0.0932,
+      0.12132,
+      0.19959,
+      0.20932,
+      0.16377
+     ]
+    },
+    {
+     "date": "2024-08-28",
+     "label": "Resultados 2024-08-28",
+     "ref": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000262/0001045810-24-000262-index.htm",
+     "h1": -0.06385,
+     "h2": -0.14649,
+     "path": [
+      0,
+      -0.06385,
+      -0.04968,
+      -0.1402,
+      -0.15445,
+      -0.14649
+     ]
+    },
+    {
+     "date": "2024-11-20",
+     "label": "Resultados 2024-11-20",
+     "ref": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000315/0001045810-24-000315-index.htm",
+     "h1": 0.00535,
+     "h2": -0.07231,
+     "path": [
+      0,
+      0.00535,
+      -0.02701,
+      -0.06765,
+      -0.06148,
+      -0.07231
+     ]
+    },
+    {
+     "date": "2025-02-26",
+     "label": "Resultados 2025-02-26",
+     "ref": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000021/0001045810-25-000021-index.htm",
+     "h1": -0.08478,
+     "h2": -0.10649,
+     "path": [
+      0,
+      -0.08478,
+      -0.04845,
+      -0.13117,
+      -0.11647,
+      -0.10649
+     ]
+    },
+    {
+     "date": "2025-05-28",
+     "label": "Resultados 2025-05-28",
+     "ref": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000115/0001045810-25-000115-index.htm",
+     "h1": 0.03249,
+     "h2": 0.05274,
+     "path": [
+      0,
+      0.03249,
+      0.00237,
+      0.01906,
+      0.04755,
+      0.05274
+     ]
+    },
+    {
+     "date": "2025-08-27",
+     "label": "Resultados 2025-08-27",
+     "ref": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000207/0001045810-25-000207-index.htm",
+     "h1": -0.00787,
+     "h2": -0.05474,
+     "path": [
+      0,
+      -0.00787,
+      -0.04086,
+      -0.05958,
+      -0.06046,
+      -0.05474
+     ]
+    },
+    {
+     "date": "2025-11-19",
+     "label": "Resultados 2025-11-19",
+     "ref": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000228/0001045810-25-000228-index.htm",
+     "h1": -0.03152,
+     "h2": -0.03356,
+     "path": [
+      0,
+      -0.03152,
+      -0.04096,
+      -0.02128,
+      -0.04664,
+      -0.03356
+     ]
+    },
+    {
+     "date": "2026-02-25",
+     "label": "Resultados 2026-02-25",
+     "ref": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000019/0001045810-26-000019-index.htm",
+     "h1": -0.05456,
+     "h2": -0.06402,
+     "path": [
+      0,
+      -0.05456,
+      -0.09394,
+      -0.06688,
+      -0.07931,
+      -0.06402
+     ]
+    },
+    {
+     "date": "2026-05-20",
+     "label": "Resultados 2026-05-20",
+     "ref": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000051/0001045810-26-000051-index.htm",
+     "h1": -0.01772,
+     "h2": -0.04126,
+     "path": [
+      0,
+      -0.01772,
+      -0.03643,
+      -0.03853,
+      -0.04864,
+      -0.04126
+     ]
+    },
+    {
+     "date": "2026-08-26",
+     "label": "Resultados 2026-08-26",
+     "ref": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000073/0001045810-26-000073-index.htm",
+     "h1": 0.08738,
+     "h2": 0.07035,
+     "path": [
+      0,
+      0.08738,
+      0.03763,
+      0.05304,
+      0.03711,
+      0.07035
+     ]
+    }
+   ],
+   "horizons": [
+    "1.ª sessão após resultados",
+    "5 sessões após resultados"
+   ],
+   "steps": [
+    "Dia",
+    "+1",
+    "+2",
+    "+3",
+    "+4",
+    "+5"
+   ],
+   "analogLabel": "Reações da NVDA aos resultados trimestrais (8-K, item 2.02), 2023–2026",
+   "catalysts": [
+    {
+     "t": "Receitas do trimestre acima do consenso (8-K de 17 nov 2026)",
+     "tone": 1
+    },
+    {
+     "t": "Dúvidas sobre a sustentabilidade do investimento em IA",
+     "tone": -1
+    },
+    {
+     "t": "Atas da Fed com tom mais duro no mesmo dia",
+     "tone": -1
+    },
+    {
+     "t": "Entrada em bolsa da Anthropic testa o apetite por IA",
+     "tone": 0
+    }
+   ],
+   "drivers": [
+    "Despesa de capital dos hyperscalers em centros de dados",
+    "Procura de aceleradores de IA e ciclo de produto",
+    "Taxas de juro reais e valorização das tecnológicas",
+    "Restrições de exportação para a China"
+   ],
+   "sources": [
+    {
+     "type": "SEC",
+     "name": "NVIDIA 8-K · Resultados (item 2.02)",
+     "date": "2026-11-17",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/nvda-20261117.htm"
+    },
+    {
+     "type": "Mercado",
+     "name": "Yahoo Finance · histórico NVDA",
+     "date": "2026-11-30",
+     "url": "https://finance.yahoo.com/quote/NVDA/history/"
+    },
+    {
+     "type": "Imprensa",
+     "name": "Reuters · Wall Street fecha misto",
+     "date": "2026-11-18",
+     "url": "https://www.reuters.com/business/nasdaq-futures-jump-nvidia-forecast-lifts-ai-trade-ahead-anthropic-pricing-2026-11-18/"
+    }
+   ]
+  },
+  "p2": {
+   "analogs": [],
+   "observed": {
+    "from": "2026-11-17",
+    "to": "2026-11-27",
+    "change": -0.04204,
+    "path": [
+     [
+      "2026-11-17",
+      0
+     ],
+     [
+      "2026-11-18",
+      -0.03965
+     ],
+     [
+      "2026-11-19",
+      -0.04952
+     ],
+     [
+      "2026-11-20",
+      -0.04318
+     ],
+     [
+      "2026-11-23",
+      -0.06166
+     ],
+     [
+      "2026-11-24",
+      -0.0537
+     ],
+     [
+      "2026-11-25",
+      -0.0546
+     ],
+     [
+      "2026-11-27",
+      -0.04204
+     ]
+    ],
+    "note": "XOM desde 17 nov 2026 (fecho, Yahoo Finance; inclui ex-dividendo de 1,07 USD a 16 nov)."
+   },
+   "catalysts": [
+    {
+     "t": "ExxonMobil passa a 50% do Rovuma LNG (Área 4)",
+     "tone": 1
+    },
+    {
+     "t": "Decisão final de investimento esperada até dezembro de 2026",
+     "tone": 1
+    },
+    {
+     "t": "Coral Norte com 70% de execução, operação em 2028",
+     "tone": 1
+    },
+    {
+     "t": "Petróleo em queda e dólar forte pressionam o setor",
+     "tone": -1
+    }
+   ],
+   "drivers": [
+    "Preço do GNL na Ásia e contratos de longo prazo",
+    "Risco de segurança em Cabo Delgado",
+    "Custo de capital de megaprojetos",
+    "Preço do petróleo e margens de refinação"
+   ],
+   "sources": [
+    {
+     "type": "SEC",
+     "name": "ExxonMobil 8-K · Resultados do 3.º trimestre",
+     "date": "2026-10-30",
+     "url": "https://www.sec.gov/Archives/edgar/data/2115436/000211543626000018/xom-20261030.htm"
+    },
+    {
+     "type": "Mercado",
+     "name": "Yahoo Finance · histórico XOM",
+     "date": "2026-11-30",
+     "url": "https://finance.yahoo.com/quote/XOM/history/"
+    },
+    {
+     "type": "Imprensa",
+     "name": "O.Económico · ExxonMobil assume 50% do Rovuma LNG",
+     "date": "2026-11-17",
+     "url": "https://www.oeconomico.com/exxonmobil-assume-50-do-rovuma-lng-e-aponta-para-decisao-de-investimento-ate-dezembro/"
+    }
+   ]
+  },
+  "p3": {
+   "analogs": [
+    {
+     "date": "2022-03-16",
+     "label": "Subida FOMC 2022-03-16",
+     "h1": 0.02238,
+     "h2": 0.04546,
+     "path": [
+      0,
+      0.02238,
+      0.03501,
+      0.04708,
+      0.04662,
+      0.05845,
+      0.04546
+     ]
+    },
+    {
+     "date": "2022-05-04",
+     "label": "Subida FOMC 2022-05-04",
+     "h1": 0.02986,
+     "h2": -0.05755,
+     "path": [
+      0,
+      0.02986,
+      -0.00685,
+      -0.01249,
+      -0.04412,
+      -0.04177,
+      -0.05755
+     ]
+    },
+    {
+     "date": "2022-06-15",
+     "label": "Subida FOMC 2022-06-15",
+     "h1": 0.01459,
+     "h2": 0.01613,
+     "path": [
+      0,
+      0.01459,
+      -0.01839,
+      -0.01623,
+      0.00785,
+      0.00653,
+      0.01613
+     ]
+    },
+    {
+     "date": "2022-07-27",
+     "label": "Subida FOMC 2022-07-27",
+     "h1": 0.02616,
+     "h2": 0.05971,
+     "path": [
+      0,
+      0.02616,
+      0.03861,
+      0.05336,
+      0.05039,
+      0.04339,
+      0.05971
+     ]
+    },
+    {
+     "date": "2022-09-21",
+     "label": "Subida FOMC 2022-09-21",
+     "h1": -0.01712,
+     "h2": -0.0355,
+     "path": [
+      0,
+      -0.01712,
+      -0.0254,
+      -0.04219,
+      -0.0521,
+      -0.05411,
+      -0.0355
+     ]
+    },
+    {
+     "date": "2022-11-02",
+     "label": "Subida FOMC 2022-11-02",
+     "h1": -0.025,
+     "h2": -0.02789,
+     "path": [
+      0,
+      -0.025,
+      -0.03532,
+      -0.02219,
+      -0.01278,
+      -0.00726,
+      -0.02789
+     ]
+    },
+    {
+     "date": "2022-12-14",
+     "label": "Subida FOMC 2022-12-14",
+     "h1": -0.00605,
+     "h2": -0.03513,
+     "path": [
+      0,
+      -0.00605,
+      -0.03082,
+      -0.04162,
+      -0.05025,
+      -0.04927,
+      -0.03513
+     ]
+    },
+    {
+     "date": "2023-02-01",
+     "label": "Subida FOMC 2023-02-01",
+     "h1": 0.01045,
+     "h2": 0.01012,
+     "path": [
+      0,
+      0.01045,
+      0.02531,
+      0.01469,
+      0.00846,
+      0.02144,
+      0.01012
+     ]
+    },
+    {
+     "date": "2023-03-22",
+     "label": "Subida FOMC 2023-03-22",
+     "h1": -0.01646,
+     "h2": 0.00623,
+     "path": [
+      0,
+      -0.01646,
+      -0.01353,
+      -0.00796,
+      -0.00633,
+      -0.00789,
+      0.00623
+     ]
+    },
+    {
+     "date": "2023-05-03",
+     "label": "Subida FOMC 2023-05-03",
+     "h1": -0.007,
+     "h2": 0.00438,
+     "path": [
+      0,
+      -0.007,
+      -0.01417,
+      0.00405,
+      0.0045,
+      -0.0001,
+      0.00438
+     ]
+    },
+    {
+     "date": "2023-07-26",
+     "label": "Subida FOMC 2023-07-26",
+     "h1": -0.00016,
+     "h2": -0.01184,
+     "path": [
+      0,
+      -0.00016,
+      -0.00658,
+      0.00323,
+      0.00471,
+      0.00203,
+      -0.01184
+     ]
+    }
+   ],
+   "horizons": [
+    "Dia da decisão (vs. véspera)",
+    "5 sessões após a decisão"
+   ],
+   "steps": [
+    "Véspera",
+    "Decisão",
+    "+1",
+    "+2",
+    "+3",
+    "+4",
+    "+5"
+   ],
+   "analogLabel": "S&P 500 nas 11 subidas de juros do FOMC, mar 2022 – jul 2023",
+   "catalysts": [
+    {
+     "t": "Mercado atribui ~87% a uma subida de 25 pb a 9 de dezembro",
+     "tone": -1
+    },
+    {
+     "t": "Atas da Fed e o governador Waller abertos a subir",
+     "tone": -1
+    },
+    {
+     "t": "Inflação persistente acima do objetivo",
+     "tone": -1
+    }
+   ],
+   "drivers": [
+    "Inflação de serviços e salários",
+    "Rendibilidades das obrigações do Tesouro",
+    "Força do dólar",
+    "Valorização do S&P 500 face aos lucros"
+   ],
+   "sources": [
+    {
+     "type": "Oficial",
+     "name": "Reserva Federal · calendário e atas do FOMC",
+     "date": "2026-11-18",
+     "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+    },
+    {
+     "type": "Mercado",
+     "name": "Yahoo Finance · histórico do S&P 500 (^GSPC)",
+     "date": "2026-11-30",
+     "url": "https://finance.yahoo.com/quote/%5EGSPC/history/"
+    },
+    {
+     "type": "Imprensa",
+     "name": "Yahoo Finance · Como o mercado reage a uma subida",
+     "date": "2026-11-18",
+     "url": "https://finance.yahoo.com/markets/stocks/articles/market-react-potential-fed-rate-122200823.html"
+    }
+   ]
+  },
+  "p4": {
+   "analogs": [
+    {
+     "date": "2025-01-20",
+     "label": "Semana de 2025-01-20 (-4.1%)",
+     "h1": -0.02853,
+     "h2": -0.05706,
+     "path": [
+      0,
+      -0.02853,
+      -0.04902,
+      -0.0525,
+      -0.05706
+     ]
+    },
+    {
+     "date": "2025-03-31",
+     "label": "Semana de 2025-03-31 (-10.6%)",
+     "h1": -0.0079,
+     "h2": -0.05969,
+     "path": [
+      0,
+      -0.0079,
+      0.04339,
+      0.01662,
+      -0.05969
+     ]
+    },
+    {
+     "date": "2025-04-28",
+     "label": "Semana de 2025-04-28 (-7.5%)",
+     "h1": 0.04683,
+     "h2": 0.04289,
+     "path": [
+      0,
+      0.04683,
+      0.07205,
+      0.05558,
+      0.04289
+     ]
+    },
+    {
+     "date": "2025-06-23",
+     "label": "Semana de 2025-06-23 (-12.6%)",
+     "h1": 0.01496,
+     "h2": -0.00549,
+     "path": [
+      0,
+      0.01496,
+      0.04472,
+      0.02778,
+      -0.00549
+     ]
+    },
+    {
+     "date": "2025-08-04",
+     "label": "Semana de 2025-08-04 (-5.1%)",
+     "h1": -0.01691,
+     "h2": -0.03147,
+     "path": [
+      0,
+      -0.01691,
+      -0.00344,
+      0.00204,
+      -0.03147
+     ]
+    },
+    {
+     "date": "2025-09-29",
+     "label": "Semana de 2025-09-29 (-7.4%)",
+     "h1": -0.03252,
+     "h2": 0.00164,
+     "path": [
+      0,
+      -0.03252,
+      -0.05486,
+      0.01018,
+      0.00164
+     ]
+    },
+    {
+     "date": "2025-12-08",
+     "label": "Semana de 2025-12-08 (-4.4%)",
+     "h1": -0.01358,
+     "h2": 0.02925,
+     "path": [
+      0,
+      -0.01358,
+      -0.01219,
+      -0.00209,
+      0.02925
+     ]
+    },
+    {
+     "date": "2026-04-06",
+     "label": "Semana de 2026-04-06 (-13.4%)",
+     "h1": -0.13172,
+     "h2": -0.01191,
+     "path": [
+      0,
+      -0.13172,
+      -0.02247,
+      0.05561,
+      -0.01191
+     ]
+    },
+    {
+     "date": "2026-04-13",
+     "label": "Semana de 2026-04-13 (-13.2%)",
+     "h1": 0.12582,
+     "h2": 0.25725,
+     "path": [
+      0,
+      0.12582,
+      0.21574,
+      0.13798,
+      0.25725
+     ]
+    },
+    {
+     "date": "2026-05-04",
+     "label": "Semana de 2026-05-04 (-6.4%)",
+     "h1": 0.1048,
+     "h2": -0.05114,
+     "path": [
+      0,
+      0.1048,
+      0.01237,
+      -0.08447,
+      -0.05114
+     ]
+    },
+    {
+     "date": "2026-05-18",
+     "label": "Semana de 2026-05-18 (-8.4%)",
+     "h1": -0.09565,
+     "h2": -0.19731,
+     "path": [
+      0,
+      -0.09565,
+      -0.06273,
+      -0.12133,
+      -0.19731
+     ]
+    },
+    {
+     "date": "2026-05-25",
+     "label": "Semana de 2026-05-25 (-9.6%)",
+     "h1": 0.0364,
+     "h2": -0.20753,
+     "path": [
+      0,
+      0.0364,
+      -0.02839,
+      -0.11241,
+      -0.20753
+     ]
+    },
+    {
+     "date": "2026-06-08",
+     "label": "Semana de 2026-06-08 (-6.3%)",
+     "h1": -0.08648,
+     "h2": -0.15869,
+     "path": [
+      0,
+      -0.08648,
+      -0.18438,
+      -0.18968,
+      -0.15869
+     ]
+    },
+    {
+     "date": "2026-06-15",
+     "label": "Semana de 2026-06-15 (-8.6%)",
+     "h1": -0.10717,
+     "h2": 0.06384,
+     "path": [
+      0,
+      -0.10717,
+      -0.11297,
+      -0.07906,
+      0.06384
+     ]
+    },
+    {
+     "date": "2026-06-22",
+     "label": "Semana de 2026-06-22 (-10.7%)",
+     "h1": -0.0065,
+     "h2": 0.29005,
+     "path": [
+      0,
+      -0.0065,
+      0.03149,
+      0.19154,
+      0.29005
+     ]
+    },
+    {
+     "date": "2026-07-27",
+     "label": "Semana de 2026-07-27 (-5.2%)",
+     "h1": -0.07665,
+     "h2": -0.015,
+     "path": [
+      0,
+      -0.07665,
+      -0.02681,
+      0.02823,
+      -0.015
+     ]
+    },
+    {
+     "date": "2026-08-03",
+     "label": "Semana de 2026-08-03 (-7.7%)",
+     "h1": 0.05398,
+     "h2": 0.17012,
+     "path": [
+      0,
+      0.05398,
+      0.11358,
+      0.06677,
+      0.17012
+     ]
+    },
+    {
+     "date": "2026-08-24",
+     "label": "Semana de 2026-08-24 (-4.2%)",
+     "h1": 0.09688,
+     "h2": 0.10803,
+     "path": [
+      0,
+      0.09688,
+      0.19964,
+      0.20264,
+      0.10803
+     ]
+    },
+    {
+     "date": "2026-09-21",
+     "label": "Semana de 2026-09-21 (-7.9%)",
+     "h1": -0.01407,
+     "h2": 0.11752,
+     "path": [
+      0,
+      -0.01407,
+      -0.00606,
+      0.09739,
+      0.11752
+     ]
+    }
+   ],
+   "horizons": [
+    "Semana seguinte",
+    "4 semanas seguintes"
+   ],
+   "steps": [
+    "Queda",
+    "+1 sem",
+    "+2 sem",
+    "+3 sem",
+    "+4 sem"
+   ],
+   "analogLabel": "Semanas com queda do WTI de 4% ou mais, dez 2024 – nov 2026",
+   "catalysts": [
+    {
+     "t": "Subida dos inventários de crude nos EUA",
+     "tone": -1
+    },
+    {
+     "t": "Dólar em máximos de vários meses",
+     "tone": -1
+    },
+    {
+     "t": "Queda das ações globais reduz o apetite pelo risco",
+     "tone": -1
+    }
+   ],
+   "drivers": [
+    "Inventários semanais da EIA",
+    "Quotas e produção da OPEP+",
+    "Procura da China",
+    "Dólar e taxas de juro"
+   ],
+   "sources": [
+    {
+     "type": "Oficial",
+     "name": "EIA · Weekly Petroleum Status Report",
+     "date": "2026-11-18",
+     "url": "https://www.eia.gov/petroleum/supply/weekly/"
+    },
+    {
+     "type": "Mercado",
+     "name": "Yahoo Finance · histórico WTI (CL=F)",
+     "date": "2026-11-30",
+     "url": "https://finance.yahoo.com/quote/CL%3DF/history/"
+    },
+    {
+     "type": "Imprensa",
+     "name": "Reuters · Global markets wrapup",
+     "date": "2026-11-18",
+     "url": "https://www.reuters.com/world/china/global-markets-wrapup-1-2026-11-18/"
+    }
+   ]
+  },
+  "p5": {
+   "analogs": [
+    {
+     "date": "2023-09-19",
+     "label": "Instacart (Maplebear) (CART)",
+     "h1": -0.19762,
+     "h2": -0.11306,
+     "path": [
+      0,
+      -0.19762,
+      -0.28333,
+      -0.27024,
+      -0.28571,
+      -0.27643,
+      -0.28833
+     ]
+    },
+    {
+     "date": "2023-09-20",
+     "label": "Klaviyo (KVYO)",
+     "h1": -0.10857,
+     "h2": 0.07051,
+     "path": [
+      0,
+      -0.10857,
+      -0.08245,
+      -0.09143,
+      -0.05687,
+      -0.07184,
+      -0.04571
+     ]
+    },
+    {
+     "date": "2024-03-20",
+     "label": "Astera Labs (ALAB)",
+     "h1": 0.18018,
+     "h2": 0.28841,
+     "path": [
+      0,
+      0.18018,
+      0.22051,
+      0.33181,
+      0.6172,
+      0.58638,
+      0.52055
+     ]
+    },
+    {
+     "date": "2024-03-21",
+     "label": "Reddit (RDDT)",
+     "h1": 0.07319,
+     "h2": -0.0222,
+     "path": [
+      0,
+      0.07319,
+      -0.02128,
+      0.27234,
+      0.38532,
+      0.22872,
+      0.04936
+     ]
+    },
+    {
+     "date": "2023-09-14",
+     "label": "Arm Holdings (ARM)",
+     "h1": 0.13351,
+     "h2": -0.17975,
+     "path": [
+      0,
+      0.13351,
+      0.08289,
+      0.03387,
+      -0.01658,
+      -0.05686,
+      -0.07023
+     ]
+    },
+    {
+     "date": "2025-03-28",
+     "label": "CoreWeave (CRWV)",
+     "h1": 0.02564,
+     "h2": 0.1955,
+     "path": [
+      0,
+      0.02564,
+      -0.04923,
+      0.34795,
+      0.57333,
+      0.37949,
+      0.22615
+     ]
+    },
+    {
+     "date": "2025-06-05",
+     "label": "Circle (CRCL)",
+     "h1": 0.20623,
+     "h2": 0.28007,
+     "path": [
+      0,
+      0.20623,
+      0.56087,
+      0.67029,
+      0.53493,
+      0.69855,
+      0.54406
+     ]
+    },
+    {
+     "date": "2025-07-31",
+     "label": "Figma (FIG)",
+     "h1": 0.35882,
+     "h2": -0.3226,
+     "path": [
+      0,
+      0.35882,
+      0.43529,
+      0.04235,
+      -0.06965,
+      0.06259,
+      -0.07953
+     ]
+    }
+   ],
+   "horizons": [
+    "1.ª sessão (abertura → fecho)",
+    "5 sessões seguintes"
+   ],
+   "steps": [
+    "Abertura",
+    "Fecho 1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "analogLabel": "8 grandes IPO tecnológicos nos EUA, 2023–2025",
+   "catalysts": [
+    {
+     "t": "Prospeto S-1/A atualizado na SEC a 17 nov 2026",
+     "tone": 0
+    },
+    {
+     "t": "Procura por infraestrutura de IA após a correção",
+     "tone": 1
+    },
+    {
+     "t": "Valorizações exigentes no setor de IA",
+     "tone": -1
+    }
+   ],
+   "drivers": [
+    "Apetite pelo risco no Nasdaq",
+    "Crescimento das receitas de IA",
+    "Oferta de novas ações (lock-ups)",
+    "Taxas de juro"
+   ],
+   "sources": [
+    {
+     "type": "SEC",
+     "name": "Anthropic, PBC · S-1/A (3.ª alteração)",
+     "date": "2026-11-17",
+     "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074338/anthropicpbc-sx1ax3.htm"
+    },
+    {
+     "type": "Mercado",
+     "name": "Yahoo Finance · histórico de ARM, CART, KVYO, ALAB, RDDT, CRWV, CRCL, FIG",
+     "date": "2026-11-30",
+     "url": "https://finance.yahoo.com/quote/ARM/history/"
+    },
+    {
+     "type": "Imprensa",
+     "name": "Morningstar · Semana decisiva",
+     "date": "2026-11-16",
+     "url": "https://www.morningstar.com/markets/markets-brief-big-week-ahead-nvidia-report-earnings-anthropic-debut-ipo"
+    }
+   ]
+  },
+  "p6": {
+   "analogs": [],
+   "catalysts": [
+    {
+     "t": "PIB 2027 +2,3%, abaixo do crescimento da população (+2,7%)",
+     "tone": -1
+    },
+    {
+     "t": "Pedido de consolidação orçamental e flexibilidade cambial",
+     "tone": -1
+    },
+    {
+     "t": "Projetos de gás como motor de longo prazo",
+     "tone": 1
+    }
+   ],
+   "drivers": [
+    "Escassez de divisas e câmbio do metical",
+    "Dívida pública e financiamento externo",
+    "Calendário dos projetos de GNL",
+    "Programa com o FMI"
+   ],
+   "sources": [
+    {
+     "type": "Oficial",
+     "name": "Banco de Moçambique",
+     "date": "2026-11-06",
+     "url": "https://www.bancomoc.mz/"
+    },
+    {
+     "type": "Imprensa",
+     "name": "Diário Económico · Economic Briefing do Standard Bank",
+     "date": "2026-11-06",
+     "url": "https://www.diarioeconomico.co.mz/2026/11/06/economia/economic-briefing-standard-bank-anteve-ajustamento-macroeconomico-em-mocambique-em-2027/"
+    }
+   ]
+  }
+ }
+}

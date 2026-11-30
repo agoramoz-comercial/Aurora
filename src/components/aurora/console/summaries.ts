@@ -37,7 +37,17 @@ export const newsItem = (n: (typeof primaryNews)[number]): ConsoleItem => ({
     ["Impacto", String(n.impactScore)],
     ["Ativo", `${n.ticker} · ${n.assetName}`],
     ["Variação", pct(n.priceChange / 100)],
-    ["Horizonte", n.horizon],
+    [
+      "Horizonte",
+      (
+        {
+          intraday: "intradiário",
+          "1-5d": "1 a 5 dias",
+          "1-4w": "1 a 4 semanas",
+          structural: "estrutural",
+        } as Record<string, string>
+      )[n.horizon] ?? n.horizon,
+    ],
   ],
   tech: `${n.summary} Fontes: ${n.sourceCount} · evidências: ${n.evidenceCount} · confiança: ${CONF[n.confidenceBand] ?? n.confidenceBand}.`,
 });

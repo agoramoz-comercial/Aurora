@@ -11,7 +11,8 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "loops": "vite build --ssr scripts/loops/run.ts --outDir .loops --emptyOutDir --logLevel warn && node .loops/run.js",
-    "test:assessment": "node src/assessment/tests/navigation.e2e.cjs"
+    "test:assessment": "node src/assessment/tests/navigation.e2e.cjs",
+    "test:news": "npx -y tsx --test src/lib/newsIntel.test.ts"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",

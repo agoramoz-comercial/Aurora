@@ -17,8 +17,9 @@ import { newsImgError } from "@/lib/newsImg";
 import { AssetLogo } from "../../analytics/TickerCell";
 import type { SectionId } from "../../navigation";
 import type { Tone } from "../areas";
-import { TechDrawer, toneColor, toneLabel, useNarrow } from "../parts";
-import { newsItem } from "../summaries";
+import { toneColor, toneLabel, useNarrow } from "../parts";
+import { AnalysisPanel } from "./AnalysisPanel";
+import { CardIntel, probText, Reliability, summarize, VerdictBadge } from "./intel";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -159,6 +160,7 @@ function RailRow({
                 {c.impact !== undefined ? `Impacto ${c.impact} · ` : ""}
                 {c.meta}
               </span>
+              {c.primary && summarize(c.primary) ? <CardIntel s={summarize(c.primary)!} /> : null}
             </button>
           </div>
         ))}
@@ -197,6 +199,7 @@ export function NewsStage({
   }, [tech]);
   const hero = primaryNews.find((n) => n.id === heroId) ?? byImpact[0]!;
   const tone = toneOf(hero.attentionLevel);
+  const heroIntel = useMemo(() => summarize(hero), [hero]);
 
   const scroller = useRef<HTMLDivElement>(null);
   const heroRef = useRef<HTMLDivElement>(null);
@@ -396,6 +399,27 @@ export function NewsStage({
           >
             {more ? "menos" : "mais"}
           </button>
+          {heroIntel ? (
+            <div className="flex flex-wrap items-center gap-2 text-[12.5px] text-[var(--c4-ink-2)]">
+              <VerdictBadge dir={heroIntel.v.dir} />
+              <span className="rounded-full bg-black/40 px-2.5 py-0.5 backdrop-blur">
+                Probabilidade · {probText(heroIntel)}
+              </span>
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-black/40 px-2.5 py-0.5 backdrop-blur">
+                Fiabilidade <Reliability value={heroIntel.rel} />
+              </span>
+              {heroIntel.intel.catalysts[0] ? (
+                <span className="max-w-[320px] truncate rounded-full bg-black/40 px-2.5 py-0.5 backdrop-blur">
+                  Catalisador · {heroIntel.intel.catalysts[0].t}
+                </span>
+              ) : null}
+              {heroIntel.intel.drivers[0] ? (
+                <span className="max-w-[280px] truncate rounded-full bg-black/40 px-2.5 py-0.5 backdrop-blur">
+                  Driver · {heroIntel.intel.drivers[0]}
+                </span>
+              ) : null}
+            </div>
+          ) : null}
           <div className="mt-1 flex flex-wrap gap-3">
             <button ref={readRef} type="button" className="c4-btn" onClick={() => setTech(true)}>
               <BookOpen size={16} aria-hidden /> Ler análise
@@ -437,26 +461,9 @@ export function NewsStage({
       {createPortal(
         <AnimatePresence>
           {tech ? (
-            <TechDrawer
-              item={newsItem(hero)}
-              onClose={() => setTech(false)}
-              note={
-                hero.image
-                  ? `Foto: ${hero.image.credit} · ${hero.image.license}. Dados: ${hero.source}.`
-                  : `Dados: ${hero.source}.`
-              }
-              logo={
-                <div className="flex items-center gap-3">
-                  <AssetLogo symbol={hero.ticker} size={48} />
-                  <div>
-                    <p className="text-[15px] font-semibold">{hero.assetName}</p>
-                    <p className="text-[12px] text-[var(--c4-ink-3)]">
-                      {hero.ticker} · {signed(hero.priceChange)}
-                    </p>
-                  </div>
-                </div>
-              }
-            />
+            heroIntel ? (
+              <AnalysisPanel news={hero} s={heroIntel} onClose={() => setTech(false)} />
+            ) : null
           ) : null}
         </AnimatePresence>,
         document.querySelector(".c4") ?? document.body,
