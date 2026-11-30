@@ -18,10 +18,10 @@
  "IPO": "https://upload.wikimedia.org/wikipedia/commons/7/78/Anthropic_logo.svg",
  "MZN": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Flag_of_Mozambique.svg",
  "CL": "/logos-custom/CL.svg",
- "JPM": "/logos-custom/JPM.svg",
- "V": "/logos-custom/V.svg",
- "BRK.B": "/logos-custom/BRK.B.svg",
+ "JPM": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo%20of%20JPMorganChase%202024.svg",
+ "V": "https://commons.wikimedia.org/wiki/Special:FilePath/Visa%20Inc.%20logo%20%282021%E2%80%93present%29.svg",
+ "BRK.B": "https://commons.wikimedia.org/wiki/Special:FilePath/Berkshire-Hathaway-Logo.svg",
  "DE": "/logos-custom/DE.svg",
- "JNJ": "/logos-custom/JNJ.svg",
+ "JNJ": "https://commons.wikimedia.org/wiki/Special:FilePath/JNJ%20Logo%20New.svg",
  "GILD": "/logos-custom/GILD.svg"
 }

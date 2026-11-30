@@ -114,7 +114,7 @@ export function DetailPanel({
       initial={{ opacity: 0, x: 12 }}
       animate={{ opacity: 1, x: 0 }}
       transition={spring}
-      className="c4-glass-thick c4-linked w-full rounded-[28px] p-6"
+      className="c4-glass-thick c4-linked w-full overflow-y-auto rounded-[28px] p-6 [scrollbar-width:thin] lg:max-h-[calc(100vh-190px)]"
       aria-label="Detalhe do item em foco"
       aria-live="polite"
     >

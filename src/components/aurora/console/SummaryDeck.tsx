@@ -99,7 +99,7 @@ export function SummaryDeck({ id, narrow }: { id: SectionId; narrow: boolean }) 
   const news = id === "home" ? primaryNews.find((n) => n.id === item?.id) : undefined;
   const intel = news ? summarize(news) : null;
   const logo = news ? <NewsLogo news={news} /> : undefined;
-  const extra = intel ? <NewsIntelBlock s={intel} /> : undefined;
+  const extra = intel ? <NewsIntelBlock s={intel} news={news} /> : undefined;
   const items: RailItem[] = area.items.map((i) => ({
     id: i.id,
     title: i.title,

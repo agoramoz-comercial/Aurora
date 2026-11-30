@@ -1,0 +1,22 @@
+# Missão protocolada · ZABATAINA 3000 · orquestrador: engenheiro-prompt-orquestrador
+missao: "Notícias v4 com inteligência verificável, legível do retalhista ao investidor sénior"
+nao_fazer: ["inventar dados ou logos", "tocar no artefacto «Aurora Console Userflow»", "publicar sem mostrar"]
+contratos:
+  - { agente: analista-briefing, departamento: Zabataina, objetivo: "brief com critérios verificáveis", saida: docs/design/noticias-v4/brief.md }
+  - { agente: diretor-criativo, departamento: REA, objetivo: "estilo L2: número, rail com fotos, «Em foco»", saida: wireframe + crítica }
+  - { agente: designer-ux-ui, departamento: REA, objetivo: "3 níveis de leitura (Essencial · Investidor · Sénior)", saida: NewsFocus.tsx }
+  - { agente: arquiteto-design-system, departamento: CodeForge, objetivo: "logos oficiais + ícones próprios sem imitar marcas", saida: src/data/logos.json }
+  - { agente: engenheiro-frontend, departamento: CodeForge, objetivo: "motor newsIntel + painel de análise", saida: src/lib/newsIntel.ts }
+  - { agente: motion-dataviz, departamento: CodeForge, objetivo: "backtesting legível (trajetória + barras + medidor)", saida: AnalysisPanel.tsx }
+  - { agente: qa-guardiao, departamento: CodeForge, objetivo: "0 erros · 0 overflow · 0 axe graves · testes verdes", saida: scripts/console/shots.cjs }
+protocolos_dados:
+  - { fonte: "SEC EDGAR (data.sec.gov/submissions)", uso: "14 resultados NVDA (8-K 2.02), S-1/A Anthropic, 8-K XOM" }
+  - { fonte: "Yahoo Finance · histórico diário/semanal", uso: "NVDA, ^GSPC (11 subidas FOMC), CL=F (19 semanas), 8 IPO" }
+  - { fonte: "Wikidata P154 + Wikimedia Commons", uso: "logos oficiais e fotos com autor e licença" }
+  - { fonte: "Fontes oficiais", uso: "Reserva Federal, EIA, Banco de Moçambique" }
+grafo: [diagnostico, contratacao, recolha, motor, interface, qa, personas, gate]
+personas:
+  - { quem: Retalhista, pergunta: "Percebo em 5 s?", veredicto: "sim, nível Essencial em linguagem simples", melhoria: "ligar a «Ver impacto na carteira»" }
+  - { quem: Investidor particular, pergunta: "Tenho probabilidade, fiabilidade, catalisador e driver?", veredicto: "sim", melhoria: "horizonte sempre visível" }
+  - { quem: Analista, pergunta: "Consigo verificar?", veredicto: "sim: contagem de fontes, regra e links no detalhe técnico", melhoria: "link direto à fonte no nível Sénior" }
+  - { quem: Investidor sénior, pergunta: "Vejo risco e incerteza?", veredicto: "sim: IC 90%, médias, pior/melhor caso", melhoria: "comparar com benchmark no mesmo período" }
