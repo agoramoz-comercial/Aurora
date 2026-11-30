@@ -6,7 +6,7 @@
  * parallax/fade of the hero (GSAP ScrollTrigger, off with reduced motion).
  * Keys: ← → within a row, ↑ ↓ between rows, Enter/click makes the card the hero.
  */
-import { useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence } from "framer-motion";
 import { gsap } from "gsap";
@@ -182,6 +182,19 @@ export function NewsStage({
   const [heroId, setHeroId] = useState(byImpact[0]!.id);
   const [more, setMore] = useState(false);
   const [tech, setTech] = useState(false);
+  const readRef = useRef<HTMLButtonElement>(null);
+  // Esc closes the technical sheet (and only it), then focus returns to «Ler análise».
+  useEffect(() => {
+    if (!tech) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      e.stopPropagation();
+      setTech(false);
+      requestAnimationFrame(() => readRef.current?.focus());
+    };
+    window.addEventListener("keydown", onKey, true);
+    return () => window.removeEventListener("keydown", onKey, true);
+  }, [tech]);
   const hero = primaryNews.find((n) => n.id === heroId) ?? byImpact[0]!;
   const tone = toneOf(hero.attentionLevel);
 
@@ -384,7 +397,7 @@ export function NewsStage({
             {more ? "menos" : "mais"}
           </button>
           <div className="mt-1 flex flex-wrap gap-3">
-            <button type="button" className="c4-btn" onClick={() => setTech(true)}>
+            <button ref={readRef} type="button" className="c4-btn" onClick={() => setTech(true)}>
               <BookOpen size={16} aria-hidden /> Ler análise
             </button>
             <button type="button" className="c4-pill" onClick={() => onSelect("grid")}>
