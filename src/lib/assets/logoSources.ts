@@ -17,7 +17,7 @@ export function getLogoCandidates(meta: AssetMeta): string[] {
   const urls: string[] = [];
   // Official logo (Wikimedia Commons): self-hosted copy first, then the Commons file.
   const official = OFFICIAL[meta.symbol];
-  if (official) urls.push(`/logos/${meta.symbol}.svg`, official);
+  if (official) urls.push(...(official.startsWith("/") ? [official] : [`/logos/${meta.symbol}.svg`, official]));
 
   switch (meta.assetClass) {
     case "equity": {

@@ -53,6 +53,7 @@ const ldir = new URL("../public/logos/", import.meta.url);
 await mkdir(ldir, { recursive: true });
 let lok = 0;
 for (const [sym, url] of Object.entries(logos)) {
+  if (url.startsWith("/")) { lok++; continue; } // own artwork in public/
   const out = new URL(`${sym}.svg`, ldir);
   try { await access(out); lok++; continue; } catch {}
   try {

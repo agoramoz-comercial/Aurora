@@ -16,5 +16,12 @@
  "F": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Ford_logo_flat.svg",
  "FED": "https://upload.wikimedia.org/wikipedia/commons/1/1a/Seal_of_the_United_States_Federal_Reserve_System.svg",
  "IPO": "https://upload.wikimedia.org/wikipedia/commons/7/78/Anthropic_logo.svg",
- "MZN": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Flag_of_Mozambique.svg"
+ "MZN": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Flag_of_Mozambique.svg",
+ "CL": "/logos-custom/CL.svg",
+ "JPM": "/logos-custom/JPM.svg",
+ "V": "/logos-custom/V.svg",
+ "BRK.B": "/logos-custom/BRK.B.svg",
+ "DE": "/logos-custom/DE.svg",
+ "JNJ": "/logos-custom/JNJ.svg",
+ "GILD": "/logos-custom/GILD.svg"
 }
