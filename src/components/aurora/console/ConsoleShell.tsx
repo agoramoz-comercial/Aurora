@@ -1,5 +1,5 @@
 /**
- * ConsoleShell — Aurora v4 «Console» shell (opt-in with ?design=v4).
+ * ConsoleShell — Aurora v4 «Console» shell (default; ?design=v3 for the Cockpit shell).
  * Stage: AmbientField (WGSL/WebGPU → WebGL2 → CSS) lit by the area in focus.
  * «Início»: greeting + rail of the 12 areas (focus relights the stage).
  * Area: N1 strip; L2 SummaryDeck (real data) for 4 areas; then the real workspace (N4).

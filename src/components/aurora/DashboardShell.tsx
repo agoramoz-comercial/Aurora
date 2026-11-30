@@ -150,12 +150,12 @@ function Shell({ defaultActive }: { defaultActive: SectionId }) {
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [wizardSignal, setWizardSignal] = useState(0);
   const [reduceMotion, setReduceMotion] = useState(loadReduceMotion);
-  // Cockpit Aurora (v3) is the default shell; ?design=v2 keeps the previous one
-  // and ?design=v4 opts into the «Console» shell (built on the v3 tokens).
+  // Console (v4, built on the v3 tokens) is the default shell; ?design=v3 keeps
+  // the Cockpit shell and ?design=v2 the previous one.
   const [design] = useState(() =>
     typeof window === "undefined"
-      ? "v3"
-      : (new URLSearchParams(window.location.search).get("design") ?? "v3"),
+      ? "v4"
+      : (new URLSearchParams(window.location.search).get("design") ?? "v4"),
   );
   const v3 = design !== "v2";
   const v4 = design === "v4";
