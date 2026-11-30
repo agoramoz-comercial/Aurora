@@ -32,3 +32,19 @@ for (const [key, p] of Object.entries(photos)) {
   }
 }
 console.log(`[news-img] ${ok}/${Object.keys(photos).length} fotos em public/news-img`);
+
+// Company logos (Wikimedia Commons, official SVGs) → public/logos/<SYMBOL>.svg
+const logos = JSON.parse(readFileSync(new URL("../src/data/logos.json", import.meta.url), "utf8"));
+const ldir = new URL("../public/logos/", import.meta.url);
+await mkdir(ldir, { recursive: true });
+let lok = 0;
+for (const [sym, url] of Object.entries(logos)) {
+  const out = new URL(`${sym}.svg`, ldir);
+  try { await access(out); lok++; continue; } catch {}
+  try {
+    const res = await fetch(url, { headers: { "User-Agent": "AuroraBuild/1.0 (company logos; build-time download)" }, signal: AbortSignal.timeout(20_000) });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    await writeFile(out, Buffer.from(await res.arrayBuffer())); lok++;
+  } catch (e) { console.warn(`[logos] ${sym}: ${e.message}`); }
+}
+console.log(`[logos] ${lok}/${Object.keys(logos).length} logos em public/logos`);

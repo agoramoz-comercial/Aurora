@@ -1,4 +1,7 @@
+import LOGOS from "@/data/logos.json";
 import type { AssetMeta, ForexMeta } from "./types";
+
+const OFFICIAL = LOGOS as Record<string, string>;
 
 const cache = new Map<string, string[]>();
 
@@ -12,6 +15,9 @@ export function getLogoCandidates(meta: AssetMeta): string[] {
   if (cached) return cached;
 
   const urls: string[] = [];
+  // Official logo (Wikimedia Commons): self-hosted copy first, then the Commons file.
+  const official = OFFICIAL[meta.symbol];
+  if (official) urls.push(`/logos/${meta.symbol}.svg`, official);
 
   switch (meta.assetClass) {
     case "equity": {
