@@ -40,7 +40,7 @@ function Monogram({ meta, size = 22 }: { meta: AssetMeta; size?: number }) {
   );
 }
 
-function LogoBox({ meta }: { meta: AssetMeta }) {
+function LogoBox({ meta, size = 22 }: { meta: AssetMeta; size?: number }) {
   const [sourceIndex, setSourceIndex] = useState(0);
 
   if (meta.assetClass === "forex") {
@@ -51,7 +51,7 @@ function LogoBox({ meta }: { meta: AssetMeta }) {
   const url = candidates[sourceIndex];
 
   if (!url) {
-    return <Monogram meta={meta} size={22} />;
+    return <Monogram meta={meta} size={size} />;
   }
 
   return (
@@ -63,7 +63,8 @@ function LogoBox({ meta }: { meta: AssetMeta }) {
       loading="lazy"
       decoding="async"
       onError={() => setSourceIndex((i) => i + 1)}
-      className="h-[18px] w-[18px] object-contain"
+      className="object-contain"
+      style={{ width: Math.round(size * 0.82), height: Math.round(size * 0.82) }}
     />
   );
 }
@@ -121,6 +122,22 @@ export function TickerCell({ symbol, assetClass, className }: TickerCellProps) {
         <LogoBox meta={meta} />
       </span>
       <span className="truncate text-[11px] font-semibold tabular-nums text-white">{symbol}</span>
+    </span>
+  );
+}
+
+/** Larger asset logo (falls back to a brand-colour monogram). */
+export function AssetLogo({ symbol, size = 44 }: { symbol: string; size?: number }) {
+  const base = getAssetMeta(symbol);
+  const cls = inferAssetClass(symbol);
+  const meta: AssetMeta =
+    base.assetClass === cls ? base : ({ ...base, assetClass: cls } as AssetMeta);
+  return (
+    <span
+      className="flex shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white/90 ring-1 ring-white/20"
+      style={{ width: size, height: size }}
+    >
+      <LogoBox meta={meta} size={size} />
     </span>
   );
 }

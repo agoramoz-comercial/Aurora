@@ -27,24 +27,25 @@ const CONF: Record<string, string> = { high: "alta", medium: "média", low: "bai
 const ago = (m: number) =>
   m < 60 ? `${m} min` : m < 2880 ? `${Math.round(m / 60)} h` : `${Math.round(m / 1440)} dias`;
 
+export const newsItem = (n: (typeof primaryNews)[number]): ConsoleItem => ({
+  id: n.id,
+  title: n.headline,
+  detail: `Impacto ${n.impactScore} · ${n.ticker} ${pct(n.priceChange / 100)}`,
+  meta: `${n.source} · há ${ago(n.minutesAgo)}`,
+  tone: n.attentionLevel === "critical" ? "bad" : n.attentionLevel === "high" ? "warn" : undefined,
+  fields: [
+    ["Impacto", String(n.impactScore)],
+    ["Ativo", `${n.ticker} · ${n.assetName}`],
+    ["Variação", pct(n.priceChange / 100)],
+    ["Horizonte", n.horizon],
+  ],
+  tech: `${n.summary} Fontes: ${n.sourceCount} · evidências: ${n.evidenceCount} · confiança: ${CONF[n.confidenceBand] ?? n.confidenceBand}.`,
+});
+
 function news(): ConsoleArea {
   const list = [...primaryNews].sort((a, b) => b.impactScore - a.impactScore).slice(0, 6);
   const top = list[0]!;
-  const items: ConsoleItem[] = list.map((n) => ({
-    id: n.id,
-    title: n.headline,
-    detail: `Impacto ${n.impactScore} · ${n.ticker} ${pct(n.priceChange / 100)}`,
-    meta: `${n.source} · há ${ago(n.minutesAgo)}`,
-    tone:
-      n.attentionLevel === "critical" ? "bad" : n.attentionLevel === "high" ? "warn" : undefined,
-    fields: [
-      ["Impacto", String(n.impactScore)],
-      ["Ativo", `${n.ticker} · ${n.assetName}`],
-      ["Variação", pct(n.priceChange / 100)],
-      ["Horizonte", n.horizon],
-    ],
-    tech: `${n.summary} Fontes: ${n.sourceCount} · evidências: ${n.evidenceCount} · confiança: ${CONF[n.confidenceBand] ?? n.confidenceBand}.`,
-  }));
+  const items: ConsoleItem[] = list.map(newsItem);
   return {
     id: "home",
     ...PALETTE.home,

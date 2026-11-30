@@ -240,10 +240,12 @@ export function TechDrawer({
   item,
   onClose,
   note = "Dados ilustrativos da pré-visualização.",
+  logo,
 }: {
   item: ConsoleItem;
   onClose: () => void;
   note?: string;
+  logo?: ReactNode;
 }) {
   return (
     <motion.div
@@ -276,6 +278,7 @@ export function TechDrawer({
             <X size={16} />
           </button>
         </div>
+        {logo ? <div className="mt-5">{logo}</div> : null}
         <h2 className="mt-4 text-[22px] font-semibold">{item.title}</h2>
         <table className="mt-5 w-full text-[13px]">
           <caption className="sr-only">Valores de {item.title}</caption>
