@@ -9,10 +9,32 @@ import { Rail, Chip, type RailItem } from "../cockpit/Rail";
 import type { SectionId } from "../navigation";
 import { DetailPanel, DetailSheet, HeroMetric, TechDrawer, toneLabel } from "./parts";
 import { summaryFor } from "./summaries";
+import { primaryNews } from "@/data/newsData";
+import { newsImgError } from "@/lib/newsImg";
+import { AnalysisPanel } from "./news/AnalysisPanel";
+import { NewsIntelBlock, NewsLogo } from "./news/NewsFocus";
+import { summarize } from "./news/intel";
 import { hasWebGL } from "./webgl";
 import { rgbCss } from "./palette";
 
 const Hero3D = lazy(() => import("./Hero3D"));
+
+/** Notícias: the news photo on each rail card (same image as the classic page). */
+function newsArt(id: SectionId, itemId: string) {
+  if (id !== "home") return undefined;
+  const img = primaryNews.find((n) => n.id === itemId)?.image;
+  if (!img) return undefined;
+  return (
+    <img
+      src={img.src}
+      alt=""
+      loading="lazy"
+      decoding="async"
+      onError={newsImgError(img, undefined)}
+      className="h-full w-full object-cover"
+    />
+  );
+}
 
 export function SummaryDeck({ id, narrow }: { id: SectionId; narrow: boolean }) {
   const area = summaryFor(id);
@@ -37,12 +59,17 @@ export function SummaryDeck({ id, narrow }: { id: SectionId; narrow: boolean }) 
     area.items.findIndex((i) => i.id === focusId),
   );
   const item = area.items[idx];
+  const news = id === "home" ? primaryNews.find((n) => n.id === item?.id) : undefined;
+  const intel = news ? summarize(news) : null;
+  const logo = news ? <NewsLogo news={news} /> : undefined;
+  const extra = intel ? <NewsIntelBlock s={intel} /> : undefined;
   const items: RailItem[] = area.items.map((i) => ({
     id: i.id,
     title: i.title,
     detail: i.detail,
     meta: i.meta,
     eyebrow: i.tone ? <Chip tone={i.tone}>{toneLabel(i.tone)}</Chip> : undefined,
+    art: newsArt(id, i.id),
   }));
   return (
     <section
@@ -86,6 +113,8 @@ export function SummaryDeck({ id, narrow }: { id: SectionId; narrow: boolean }) 
           index={idx}
           total={area.items.length}
           onOpen={() => setTech(true)}
+          logo={logo}
+          extra={extra}
         />
       ) : null}
       {/* Overlays leave the animated (transformed) stage so they sit above the bottom bar. */}
@@ -98,9 +127,13 @@ export function SummaryDeck({ id, narrow }: { id: SectionId; narrow: boolean }) 
             open={narrow && sheet}
             onClose={() => setSheet(false)}
             onOpen={() => setTech(true)}
+            logo={logo}
+            extra={extra}
           />
           <AnimatePresence>
-            {tech && item ? (
+            {tech && news && intel ? (
+              <AnalysisPanel news={news} s={intel} onClose={() => setTech(false)} />
+            ) : tech && item ? (
               <TechDrawer
                 item={item}
                 onClose={() => setTech(false)}

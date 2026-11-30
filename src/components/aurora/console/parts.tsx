@@ -97,11 +97,15 @@ export function DetailPanel({
   index,
   total,
   onOpen,
+  logo,
+  extra,
 }: {
   item?: ConsoleItem;
   index: number;
   total: number;
   onOpen: () => void;
+  logo?: ReactNode;
+  extra?: ReactNode;
 }) {
   if (!item) return null;
   return (
@@ -114,7 +118,14 @@ export function DetailPanel({
       aria-label="Detalhe do item em foco"
       aria-live="polite"
     >
-      <DetailBody item={item} index={index} total={total} onOpen={onOpen} />
+      <DetailBody
+        item={item}
+        index={index}
+        total={total}
+        onOpen={onOpen}
+        logo={logo}
+        extra={extra}
+      />
     </motion.aside>
   );
 }
@@ -124,11 +135,15 @@ function DetailBody({
   index,
   total,
   onOpen,
+  logo,
+  extra,
 }: {
   item: ConsoleItem;
   index: number;
   total: number;
   onOpen: () => void;
+  logo?: ReactNode;
+  extra?: ReactNode;
 }) {
   return (
     <>
@@ -138,8 +153,10 @@ function DetailBody({
         </span>
         <Chip tone={item.tone}>{toneLabel(item.tone)}</Chip>
       </div>
+      {logo ? <div className="mt-4">{logo}</div> : null}
       <h2 className="mt-3 text-[22px] font-semibold leading-tight tracking-tight">{item.title}</h2>
       <p className="mt-1 text-[14px] text-[var(--c4-ink-2)]">{item.detail}</p>
+      {extra}
       <dl className="mt-5 space-y-1">
         {item.fields.map(([k, v]) => (
           <div
@@ -167,6 +184,8 @@ export function DetailSheet({
   open,
   onClose,
   onOpen,
+  logo,
+  extra,
 }: {
   item?: ConsoleItem;
   index: number;
@@ -174,10 +193,21 @@ export function DetailSheet({
   open: boolean;
   onClose: () => void;
   onOpen: () => void;
+  logo?: ReactNode;
+  extra?: ReactNode;
 }) {
   return (
     <Sheet open={open && !!item} onClose={onClose} label={item ? `Detalhe: ${item.title}` : ""}>
-      {item ? <DetailBody item={item} index={index} total={total} onOpen={onOpen} /> : null}
+      {item ? (
+        <DetailBody
+          item={item}
+          index={index}
+          total={total}
+          onOpen={onOpen}
+          logo={logo}
+          extra={extra}
+        />
+      ) : null}
     </Sheet>
   );
 }

@@ -14,7 +14,6 @@ import { AmbientField } from "./ambient/AmbientField";
 import { PALETTE, rgbCss, spotUv } from "./palette";
 import { AreaTiles, BottomAreaBar, HintsBar, spring, useNarrow } from "./parts";
 import { SummaryDeck } from "./SummaryDeck";
-import { NewsStage } from "./news/NewsStage";
 import { summaryFor } from "./summaries";
 import { TopBar } from "../cockpit/TopBar";
 import type { AmbientMode } from "../cockpit/ambient";
@@ -54,9 +53,6 @@ export default function ConsoleShell({
   overlay?: ReactNode;
 }) {
   const [home, setHome] = useState(true);
-  // Notícias: cinematic stage by default; «Ver todas as notícias» shows the classic workspace.
-  const [classic, setClassic] = useState(false);
-  useEffect(() => setClassic(false), [active]);
   const [hover, setHover] = useState<SectionId>(SECTIONS[0].id);
   const narrow = useNarrow();
   const prev = useRef(active);
@@ -214,23 +210,18 @@ export default function ConsoleShell({
                 </div>
                 <p className="max-w-[560px] text-[14px] text-[var(--c4-ink-2)]">{section.hint}</p>
               </div>
-              {active === "home" && !classic ? (
-                <NewsStage onSelect={onSelect} onClassic={() => setClassic(true)} />
-              ) : (
-                <>
-                  <SummaryDeck id={active} narrow={narrow} />
-                  <section
-                    aria-label={section.label}
-                    className={cn(
-                      "flex min-w-0 flex-1 flex-col lg:min-h-0",
-                      glassed && "cx-glass p-4 md:p-5",
-                    )}
-                    style={glassed ? { borderRadius: "var(--cx-r4)" } : undefined}
-                  >
-                    {content}
-                  </section>
-                </>
-              )}
+
+              <SummaryDeck id={active} narrow={narrow} />
+              <section
+                aria-label={section.label}
+                className={cn(
+                  "flex min-w-0 flex-1 flex-col lg:min-h-0",
+                  glassed && "cx-glass p-4 md:p-5",
+                )}
+                style={glassed ? { borderRadius: "var(--cx-r4)" } : undefined}
+              >
+                {content}
+              </section>
             </motion.div>
           )}
         </AnimatePresence>
