@@ -36,3 +36,4 @@ dist-ssr
 ECC-main/
 .loops/
 *.tsbuildinfo
+public/news-img/

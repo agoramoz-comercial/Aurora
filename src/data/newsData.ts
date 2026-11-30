@@ -1,3 +1,4 @@
+import NEWS_PHOTOS from "./newsPhotos.json";
 // ─────────────────────────────────────────────────────────────────────────────
 // Dual-Layer News Platform — real stories from credible outlets (linked),
 // illustrated with free-licence photos from Wikimedia Commons (credited).
@@ -63,6 +64,8 @@ export interface PrimaryNewsItem {
 
 export interface NewsImage {
   src: string;
+  /** Commons thumbnail used when the self-hosted copy is missing. */
+  remote?: string;
   credit: string;
   license: string;
   page: string;
@@ -103,57 +106,21 @@ export interface ImpactPanelAsset {
 // ─────────────────────────────────────────────────────────────────────────────
 // PHOTOS — Wikimedia Commons, free licences (public domain, CC0, CC BY, CC BY-SA)
 // ─────────────────────────────────────────────────────────────────────────────
-const C = "https://commons.wikimedia.org/wiki/File:";
-const T = "https://thumb.wikimedia.org/wikipedia/commons/thumb/";
+// Wikimedia Commons, free licences. Served from /news-img (downloaded at build time by
+// scripts/fetch-news-images.mjs) with the Commons thumbnail as a fallback.
+const photo = (key: keyof typeof NEWS_PHOTOS): NewsImage => ({
+  src: `/news-img/${key}.jpg`,
+  ...NEWS_PHOTOS[key],
+});
 export const PHOTOS = {
-  nyse: {
-    src: `${T}e/ea/NY_stock_exchange_traders_floor_LC-U9-10548-6.jpg/1920px-NY_stock_exchange_traders_floor_LC-U9-10548-6.jpg`,
-    credit: "Thomas J. O'Halloran · Library of Congress",
-    license: "Domínio público",
-    page: `${C}NY_stock_exchange_traders_floor_LC-U9-10548-6.jpg`,
-  },
-  fed: {
-    src: `${T}8/89/Eccles_Building_%2826088200676%29.jpg/1920px-Eccles_Building_%2826088200676%29.jpg`,
-    credit: "Federal Reserve",
-    license: "Domínio público",
-    page: `${C}Eccles_Building_(26088200676).jpg`,
-  },
-  nvidia: {
-    src: `${T}8/84/Nvidia_sign.jpg/1920px-Nvidia_sign.jpg`,
-    credit: "Will Buckner",
-    license: "CC BY 2.0",
-    page: `${C}Nvidia_sign.jpg`,
-  },
-  lng: {
-    src: `${T}d/d1/2023-05-20_01_LNG_tanker%2C_GULF_ENERGY_-_IMO_7390143.jpg/1920px-2023-05-20_01_LNG_tanker%2C_GULF_ENERGY_-_IMO_7390143.jpg`,
-    credit: "Gordon Leggett",
-    license: "CC BY-SA 4.0",
-    page: `${C}2023-05-20_01_LNG_tanker,_GULF_ENERGY_-_IMO_7390143.jpg`,
-  },
-  oil: {
-    src: `${T}8/83/LostHillsPumpjacksSunset.JPG/1920px-LostHillsPumpjacksSunset.JPG`,
-    credit: "Arne Hückelheim",
-    license: "CC BY-SA 3.0",
-    page: `${C}LostHillsPumpjacksSunset.JPG`,
-  },
-  datacenter: {
-    src: `${T}e/eb/Racks_Amravati_Data_Center.jpg/1920px-Racks_Amravati_Data_Center.jpg`,
-    credit: "PiDatacenters",
-    license: "CC BY-SA 4.0",
-    page: `${C}Racks_Amravati_Data_Center.jpg`,
-  },
-  maputo: {
-    src: `${T}0/07/Avenida_25_de_Setembro_Maputo_%282995080620%29.jpg/1920px-Avenida_25_de_Setembro_Maputo_%282995080620%29.jpg`,
-    credit: "F Mira",
-    license: "CC BY-SA 2.0",
-    page: `${C}Avenida_25_de_Setembro_Maputo_(2995080620).jpg`,
-  },
-  metical: {
-    src: "https://upload.wikimedia.org/wikipedia/commons/e/eb/20000_meticals_Mozambique.jpg",
-    credit: "Autor desconhecido",
-    license: "CC0",
-    page: `${C}20000_meticals_Mozambique.jpg`,
-  },
+  nyse: photo("nyse"),
+  fed: photo("fed"),
+  nvidia: photo("nvidia"),
+  lng: photo("lng"),
+  oil: photo("oil"),
+  datacenter: photo("datacenter"),
+  maputo: photo("maputo"),
+  metical: photo("metical"),
 } satisfies Record<string, NewsImage>;
 
 const ago = (iso: string) => Math.max(1, Math.round((Date.now() - Date.parse(iso)) / 60000));
@@ -465,6 +432,7 @@ export const secondaryNews: SecondaryNewsItem[] = [
     "https://www.diarioeconomico.co.mz/2026/11/13/economia/financas/bdm-numerario-em-circulacao-recua-em-setembro-e-interrompe-cinco-meses-de-subida/",
     {
       theme: "Liquidez",
+      image: PHOTOS.metical,
       eventType: "macro",
       transmissionVector: "Menos numerário pode aliviar a pressão inflacionista.",
       regimeFlag: "Liquidez",
@@ -480,6 +448,7 @@ export const secondaryNews: SecondaryNewsItem[] = [
     "https://www.diarioeconomico.co.mz/2026/11/07/negocios/jogos-de-fortuna-online-novas-regras-entram-em-vigor-a-20-de-novembro-e-exigem-capital-minimo-de-100-milhoes-de-meticais/",
     {
       theme: "Regulação",
+      image: PHOTOS.maputo,
       eventType: "regulatory",
       horizon: "1-5d",
       transmissionVector: "Consolidação do setor; operadores pequenos podem sair.",

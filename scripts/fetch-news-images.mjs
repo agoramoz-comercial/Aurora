@@ -1,0 +1,34 @@
+#!/usr/bin/env node
+/**
+ * Downloads the news photos (Wikimedia Commons, free licences) into public/news-img
+ * so the site serves them itself instead of hotlinking. Runs before `vite build`.
+ * Never fails the build: a missing file falls back to the Commons URL in the app.
+ */
+import { mkdir, writeFile, access } from "node:fs/promises";
+import { readFileSync } from "node:fs";
+
+const photos = JSON.parse(readFileSync(new URL("../src/data/newsPhotos.json", import.meta.url), "utf8"));
+const dir = new URL("../public/news-img/", import.meta.url);
+await mkdir(dir, { recursive: true });
+
+let ok = 0;
+for (const [key, p] of Object.entries(photos)) {
+  const out = new URL(`${key}.jpg`, dir);
+  try {
+    await access(out);
+    ok++;
+    continue;
+  } catch {}
+  try {
+    const res = await fetch(p.remote, {
+      headers: { "User-Agent": "AuroraBuild/1.0 (news photos; build-time download)" },
+      signal: AbortSignal.timeout(20_000),
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    await writeFile(out, Buffer.from(await res.arrayBuffer()));
+    ok++;
+  } catch (e) {
+    console.warn(`[news-img] ${key}: ${e.message} — a app usa o URL da Wikimedia.`);
+  }
+}
+console.log(`[news-img] ${ok}/${Object.keys(photos).length} fotos em public/news-img`);

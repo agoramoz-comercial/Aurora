@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { newsImgError } from "@/lib/newsImg";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowDownRight, ArrowUpRight, ChevronDown, Flame, Newspaper, Radar } from "lucide-react";
 import type { ImpactPanelAsset, PrimaryNewsItem, SecondaryNewsItem } from "@/data/newsData";
@@ -53,6 +54,7 @@ function StoryCard({
         <div className="relative -mx-4 -mt-4 mb-1 h-40 overflow-hidden rounded-t-[16px]">
           <img
             src={item.image.src}
+            onError={newsImgError(item.image)}
             alt=""
             aria-hidden
             loading="lazy"

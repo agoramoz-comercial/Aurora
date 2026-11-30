@@ -4,6 +4,7 @@
  * focus rail of stories runs along the bottom. Focusing a card changes the
  * stage (console-style), Enter opens the story.
  */
+import { newsImgError } from "@/lib/newsImg";
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import type { ImpactPanelAsset, PrimaryNewsItem } from "@/data/newsData";
@@ -56,6 +57,7 @@ export function NewsStage({
           {cur.image ? (
             <img
               src={cur.image.src}
+              onError={newsImgError(cur.image)}
               alt=""
               className="absolute inset-y-0 right-0 h-full w-full object-cover lg:w-[68%]"
             />
@@ -201,6 +203,7 @@ export function NewsStage({
                 <div className="cx-photo relative h-full w-full">
                   <img
                     src={s.image.src}
+                    onError={newsImgError(s.image)}
                     alt=""
                     loading="lazy"
                     className="h-full w-full object-cover"

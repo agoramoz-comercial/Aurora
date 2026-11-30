@@ -13,6 +13,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowRight, BookOpen, Briefcase } from "lucide-react";
 import { primaryNews, secondaryNews, type NewsImage, type PrimaryNewsItem } from "@/data/newsData";
+import { newsImgError } from "@/lib/newsImg";
 import { AssetLogo } from "../../analytics/TickerCell";
 import type { SectionId } from "../../navigation";
 import type { Tone } from "../areas";
@@ -77,7 +78,7 @@ function Photo({
       alt=""
       loading={eager ? "eager" : "lazy"}
       decoding="async"
-      onError={() => setErr(true)}
+      onError={newsImgError(image, () => setErr(true))}
       className={`object-cover ${className ?? ""}`}
     />
   );

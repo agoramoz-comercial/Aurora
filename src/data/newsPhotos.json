@@ -1,0 +1,50 @@
+{
+  "nyse": {
+    "remote": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/NY_stock_exchange_traders_floor_LC-U9-10548-6.jpg/1280px-NY_stock_exchange_traders_floor_LC-U9-10548-6.jpg",
+    "credit": "Thomas J. O'Halloran · Library of Congress",
+    "license": "Domínio público",
+    "page": "https://commons.wikimedia.org/wiki/File:NY_stock_exchange_traders_floor_LC-U9-10548-6.jpg"
+  },
+  "fed": {
+    "remote": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Eccles_Building_%2826088200676%29.jpg/1280px-Eccles_Building_%2826088200676%29.jpg",
+    "credit": "Federal Reserve",
+    "license": "Domínio público",
+    "page": "https://commons.wikimedia.org/wiki/File:Eccles_Building_(26088200676).jpg"
+  },
+  "nvidia": {
+    "remote": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Nvidia_sign.jpg/1280px-Nvidia_sign.jpg",
+    "credit": "Will Buckner",
+    "license": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Nvidia_sign.jpg"
+  },
+  "lng": {
+    "remote": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/2023-05-20_01_LNG_tanker%2C_GULF_ENERGY_-_IMO_7390143.jpg/1280px-2023-05-20_01_LNG_tanker%2C_GULF_ENERGY_-_IMO_7390143.jpg",
+    "credit": "Gordon Leggett",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:2023-05-20_01_LNG_tanker,_GULF_ENERGY_-_IMO_7390143.jpg"
+  },
+  "oil": {
+    "remote": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/LostHillsPumpjacksSunset.JPG/1280px-LostHillsPumpjacksSunset.JPG",
+    "credit": "Arne Hückelheim",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:LostHillsPumpjacksSunset.JPG"
+  },
+  "datacenter": {
+    "remote": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/Racks_Amravati_Data_Center.jpg/1280px-Racks_Amravati_Data_Center.jpg",
+    "credit": "PiDatacenters",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Racks_Amravati_Data_Center.jpg"
+  },
+  "maputo": {
+    "remote": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Avenida_25_de_Setembro_Maputo_%282995080620%29.jpg/1280px-Avenida_25_de_Setembro_Maputo_%282995080620%29.jpg",
+    "credit": "F Mira",
+    "license": "CC BY-SA 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Avenida_25_de_Setembro_Maputo_(2995080620).jpg"
+  },
+  "metical": {
+    "remote": "https://upload.wikimedia.org/wikipedia/commons/e/eb/20000_meticals_Mozambique.jpg",
+    "credit": "Autor desconhecido",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:20000_meticals_Mozambique.jpg"
+  }
+}
