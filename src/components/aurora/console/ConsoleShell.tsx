@@ -2,7 +2,7 @@
  * ConsoleShell — Aurora v4 «Console» shell (opt-in with ?design=v4).
  * Stage: AmbientField (WGSL/WebGPU → WebGL2 → CSS) lit by the area in focus.
  * «Início»: greeting + rail of the 12 areas (focus relights the stage).
- * Area: N1 strip (area name and purpose) over the real workspace, unchanged.
+ * Area: N1 strip; L2 SummaryDeck (real data) for 4 areas; then the real workspace (N4).
  * Phones: compact header + bottom area bar; keyboard hints only on desktop.
  * Keys: ← → move, Enter open, Esc back to Início, Alt + ← → change area, ⌘K search.
  */
@@ -13,6 +13,7 @@ import "./console.css";
 import { AmbientField } from "./ambient/AmbientField";
 import { PALETTE, rgbCss, spotUv } from "./palette";
 import { AreaTiles, BottomAreaBar, HintsBar, spring, useNarrow } from "./parts";
+import { SummaryDeck } from "./SummaryDeck";
 import { TopBar } from "../cockpit/TopBar";
 import type { AmbientMode } from "../cockpit/ambient";
 import { SECTIONS, type SectionId } from "../navigation";
@@ -190,6 +191,7 @@ export default function ConsoleShell({
                 </div>
                 <p className="max-w-[560px] text-[14px] text-[var(--c4-ink-2)]">{section.hint}</p>
               </div>
+              <SummaryDeck id={active} narrow={narrow} />
               <section
                 aria-label={section.label}
                 className={cn(

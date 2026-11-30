@@ -1,0 +1,103 @@
+{
+ "steps": [
+  {
+   "n": 1,
+   "area": "Notícias",
+   "act": "Clicar «Notícias» na barra de áreas",
+   "exp": "N1: número real em destaque; N2: rail; N3: painel «Em foco» do cartão 1",
+   "f": "l2-01.jpg"
+  },
+  {
+   "n": 2,
+   "area": "Notícias",
+   "act": "Premir → no rail",
+   "exp": "Foco passa ao cartão seguinte; o painel N3 acompanha",
+   "f": "l2-02.jpg"
+  },
+  {
+   "n": 3,
+   "area": "Notícias",
+   "act": "Premir Enter",
+   "exp": "N4: gaveta com o detalhe técnico do cartão",
+   "f": "l2-03.jpg"
+  },
+  {
+   "n": 4,
+   "area": "Portfolio",
+   "act": "Clicar «Portfolio» na barra de áreas",
+   "exp": "N1: número real em destaque; N2: rail; N3: painel «Em foco» do cartão 1",
+   "f": "l2-04.jpg"
+  },
+  {
+   "n": 5,
+   "area": "Portfolio",
+   "act": "Premir → no rail",
+   "exp": "Foco passa ao cartão seguinte; o painel N3 acompanha",
+   "f": "l2-05.jpg"
+  },
+  {
+   "n": 6,
+   "area": "Portfolio",
+   "act": "Premir Enter",
+   "exp": "N4: gaveta com o detalhe técnico do cartão",
+   "f": "l2-06.jpg"
+  },
+  {
+   "n": 7,
+   "area": "Operadores",
+   "act": "Clicar «Operadores» na barra de áreas",
+   "exp": "N1: número real em destaque; N2: rail; N3: painel «Em foco» do cartão 1",
+   "f": "l2-07.jpg"
+  },
+  {
+   "n": 8,
+   "area": "Operadores",
+   "act": "Premir → no rail",
+   "exp": "Foco passa ao cartão seguinte; o painel N3 acompanha",
+   "f": "l2-08.jpg"
+  },
+  {
+   "n": 9,
+   "area": "Operadores",
+   "act": "Premir Enter",
+   "exp": "N4: gaveta com o detalhe técnico do cartão",
+   "f": "l2-09.jpg"
+  },
+  {
+   "n": 10,
+   "area": "Finanças",
+   "act": "Clicar «Finanças» na barra de áreas",
+   "exp": "N1: número real em destaque; N2: rail; N3: painel «Em foco» do cartão 1",
+   "f": "l2-10.jpg"
+  },
+  {
+   "n": 11,
+   "area": "Finanças",
+   "act": "Premir → no rail",
+   "exp": "Foco passa ao cartão seguinte; o painel N3 acompanha",
+   "f": "l2-11.jpg"
+  },
+  {
+   "n": 12,
+   "area": "Finanças",
+   "act": "Premir Enter",
+   "exp": "N4: gaveta com o detalhe técnico do cartão",
+   "f": "l2-12.jpg"
+  },
+  {
+   "n": 13,
+   "area": "Portfolio · telemóvel",
+   "act": "Tocar «Portfolio» na barra inferior",
+   "exp": "Herói e rail em coluna, sem deslocamento lateral",
+   "f": "l2-13.jpg"
+  },
+  {
+   "n": 14,
+   "area": "Portfolio · telemóvel",
+   "act": "Tocar no primeiro cartão",
+   "exp": "N3 abre como folha inferior",
+   "f": "l2-14.jpg"
+  }
+ ],
+ "errs": []
+}

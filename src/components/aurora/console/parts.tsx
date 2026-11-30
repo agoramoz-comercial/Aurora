@@ -215,18 +215,18 @@ export function Sheet({
             style={{ paddingBottom: "max(20px, env(safe-area-inset-bottom, 0px))" }}
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="mb-2 flex items-center justify-between">
-              <span aria-hidden className="mx-auto h-1.5 w-10 rounded-full bg-white/25" />
+            <div className="relative mb-3 flex h-10 items-center justify-center">
+              <span aria-hidden className="h-1.5 w-10 rounded-full bg-white/25" />
+              <button
+                type="button"
+                className="c4-icon-btn absolute right-0 top-0"
+                aria-label="Fechar"
+                onClick={onClose}
+                autoFocus
+              >
+                <X size={16} />
+              </button>
             </div>
-            <button
-              type="button"
-              className="c4-icon-btn absolute right-4 top-3"
-              aria-label="Fechar"
-              onClick={onClose}
-              autoFocus
-            >
-              <X size={16} />
-            </button>
             {children}
           </motion.section>
         </motion.div>
@@ -236,7 +236,15 @@ export function Sheet({
 }
 
 /** N4 — technical detail drawer (side on desktop). */
-export function TechDrawer({ item, onClose }: { item: ConsoleItem; onClose: () => void }) {
+export function TechDrawer({
+  item,
+  onClose,
+  note = "Dados ilustrativos da pré-visualização.",
+}: {
+  item: ConsoleItem;
+  onClose: () => void;
+  note?: string;
+}) {
   return (
     <motion.div
       className="fixed inset-0 z-50 flex justify-end bg-[rgba(2,4,10,.55)]"
@@ -283,9 +291,7 @@ export function TechDrawer({ item, onClose }: { item: ConsoleItem; onClose: () =
           </tbody>
         </table>
         <p className="mt-5 text-[13px] leading-relaxed text-[var(--c4-ink-2)]">{item.tech}</p>
-        <p className="mt-2 text-[12px] text-[var(--c4-ink-3)]">
-          Dados ilustrativos da pré-visualização.
-        </p>
+        <p className="mt-2 text-[12px] text-[var(--c4-ink-3)]">{note}</p>
       </motion.section>
     </motion.div>
   );
