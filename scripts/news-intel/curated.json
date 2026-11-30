@@ -1,0 +1,130 @@
+{
+  "p1": {
+    "analogs": "nvda_earnings",
+    "horizons": ["1.ª sessão após resultados", "5 sessões após resultados"],
+    "steps": ["Dia", "+1", "+2", "+3", "+4", "+5"],
+    "analogLabel": "Reações da NVDA aos resultados trimestrais (8-K, item 2.02), 2023–2026",
+    "catalysts": [
+      { "t": "Receitas do trimestre acima do consenso (8-K de 17 nov 2026)", "tone": 1 },
+      { "t": "Dúvidas sobre a sustentabilidade do investimento em IA", "tone": -1 },
+      { "t": "Atas da Fed com tom mais duro no mesmo dia", "tone": -1 },
+      { "t": "Entrada em bolsa da Anthropic testa o apetite por IA", "tone": 0 }
+    ],
+    "drivers": [
+      "Despesa de capital dos hyperscalers em centros de dados",
+      "Procura de aceleradores de IA e ciclo de produto",
+      "Taxas de juro reais e valorização das tecnológicas",
+      "Restrições de exportação para a China"
+    ],
+    "sources": [
+      { "type": "SEC", "name": "NVIDIA 8-K · Resultados (item 2.02)", "date": "2026-11-17", "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/nvda-20261117.htm" },
+      { "type": "Mercado", "name": "Yahoo Finance · histórico NVDA", "date": "2026-11-30", "url": "https://finance.yahoo.com/quote/NVDA/history/" },
+      { "type": "Imprensa", "name": "Reuters · Wall Street fecha misto", "date": "2026-11-18", "url": "https://www.reuters.com/business/nasdaq-futures-jump-nvidia-forecast-lifts-ai-trade-ahead-anthropic-pricing-2026-11-18/" }
+    ]
+  },
+  "p2": {
+    "analogs": null,
+    "observed": "xom_recent",
+    "catalysts": [
+      { "t": "ExxonMobil passa a 50% do Rovuma LNG (Área 4)", "tone": 1 },
+      { "t": "Decisão final de investimento esperada até dezembro de 2026", "tone": 1 },
+      { "t": "Coral Norte com 70% de execução, operação em 2028", "tone": 1 },
+      { "t": "Petróleo em queda e dólar forte pressionam o setor", "tone": -1 }
+    ],
+    "drivers": [
+      "Preço do GNL na Ásia e contratos de longo prazo",
+      "Risco de segurança em Cabo Delgado",
+      "Custo de capital de megaprojetos",
+      "Preço do petróleo e margens de refinação"
+    ],
+    "sources": [
+      { "type": "SEC", "name": "ExxonMobil 8-K · Resultados do 3.º trimestre", "date": "2026-10-30", "url": "https://www.sec.gov/Archives/edgar/data/2115436/000211543626000018/xom-20261030.htm" },
+      { "type": "Mercado", "name": "Yahoo Finance · histórico XOM", "date": "2026-11-30", "url": "https://finance.yahoo.com/quote/XOM/history/" },
+      { "type": "Imprensa", "name": "O.Económico · ExxonMobil assume 50% do Rovuma LNG", "date": "2026-11-17", "url": "https://www.oeconomico.com/exxonmobil-assume-50-do-rovuma-lng-e-aponta-para-decisao-de-investimento-ate-dezembro/" }
+    ]
+  },
+  "p3": {
+    "analogs": "fed_hikes",
+    "horizons": ["Dia da decisão (vs. véspera)", "5 sessões após a decisão"],
+    "steps": ["Véspera", "Decisão", "+1", "+2", "+3", "+4", "+5"],
+    "analogLabel": "S&P 500 nas 11 subidas de juros do FOMC, mar 2022 – jul 2023",
+    "catalysts": [
+      { "t": "Mercado atribui ~87% a uma subida de 25 pb a 9 de dezembro", "tone": -1 },
+      { "t": "Atas da Fed e o governador Waller abertos a subir", "tone": -1 },
+      { "t": "Inflação persistente acima do objetivo", "tone": -1 }
+    ],
+    "drivers": [
+      "Inflação de serviços e salários",
+      "Rendibilidades das obrigações do Tesouro",
+      "Força do dólar",
+      "Valorização do S&P 500 face aos lucros"
+    ],
+    "sources": [
+      { "type": "Oficial", "name": "Reserva Federal · calendário e atas do FOMC", "date": "2026-11-18", "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm" },
+      { "type": "Mercado", "name": "Yahoo Finance · histórico do S&P 500 (^GSPC)", "date": "2026-11-30", "url": "https://finance.yahoo.com/quote/%5EGSPC/history/" },
+      { "type": "Imprensa", "name": "Yahoo Finance · Como o mercado reage a uma subida", "date": "2026-11-18", "url": "https://finance.yahoo.com/markets/stocks/articles/market-react-potential-fed-rate-122200823.html" }
+    ]
+  },
+  "p4": {
+    "analogs": "crude_weekly",
+    "horizons": ["Semana seguinte", "4 semanas seguintes"],
+    "steps": ["Queda", "+1 sem", "+2 sem", "+3 sem", "+4 sem"],
+    "analogLabel": "Semanas com queda do WTI de 4% ou mais, dez 2024 – nov 2026",
+    "catalysts": [
+      { "t": "Subida dos inventários de crude nos EUA", "tone": -1 },
+      { "t": "Dólar em máximos de vários meses", "tone": -1 },
+      { "t": "Queda das ações globais reduz o apetite pelo risco", "tone": -1 }
+    ],
+    "drivers": [
+      "Inventários semanais da EIA",
+      "Quotas e produção da OPEP+",
+      "Procura da China",
+      "Dólar e taxas de juro"
+    ],
+    "sources": [
+      { "type": "Oficial", "name": "EIA · Weekly Petroleum Status Report", "date": "2026-11-18", "url": "https://www.eia.gov/petroleum/supply/weekly/" },
+      { "type": "Mercado", "name": "Yahoo Finance · histórico WTI (CL=F)", "date": "2026-11-30", "url": "https://finance.yahoo.com/quote/CL%3DF/history/" },
+      { "type": "Imprensa", "name": "Reuters · Global markets wrapup", "date": "2026-11-18", "url": "https://www.reuters.com/world/china/global-markets-wrapup-1-2026-11-18/" }
+    ]
+  },
+  "p5": {
+    "analogs": "tech_ipos",
+    "horizons": ["1.ª sessão (abertura → fecho)", "5 sessões seguintes"],
+    "steps": ["Abertura", "Fecho 1", "2", "3", "4", "5", "6"],
+    "analogLabel": "8 grandes IPO tecnológicos nos EUA, 2023–2025",
+    "catalysts": [
+      { "t": "Prospeto S-1/A atualizado na SEC a 17 nov 2026", "tone": 0 },
+      { "t": "Procura por infraestrutura de IA após a correção", "tone": 1 },
+      { "t": "Valorizações exigentes no setor de IA", "tone": -1 }
+    ],
+    "drivers": [
+      "Apetite pelo risco no Nasdaq",
+      "Crescimento das receitas de IA",
+      "Oferta de novas ações (lock-ups)",
+      "Taxas de juro"
+    ],
+    "sources": [
+      { "type": "SEC", "name": "Anthropic, PBC · S-1/A (3.ª alteração)", "date": "2026-11-17", "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074338/anthropicpbc-sx1ax3.htm" },
+      { "type": "Mercado", "name": "Yahoo Finance · histórico de ARM, CART, KVYO, ALAB, RDDT, CRWV, CRCL, FIG", "date": "2026-11-30", "url": "https://finance.yahoo.com/quote/ARM/history/" },
+      { "type": "Imprensa", "name": "Morningstar · Semana decisiva", "date": "2026-11-16", "url": "https://www.morningstar.com/markets/markets-brief-big-week-ahead-nvidia-report-earnings-anthropic-debut-ipo" }
+    ]
+  },
+  "p6": {
+    "analogs": null,
+    "catalysts": [
+      { "t": "PIB 2027 +2,3%, abaixo do crescimento da população (+2,7%)", "tone": -1 },
+      { "t": "Pedido de consolidação orçamental e flexibilidade cambial", "tone": -1 },
+      { "t": "Projetos de gás como motor de longo prazo", "tone": 1 }
+    ],
+    "drivers": [
+      "Escassez de divisas e câmbio do metical",
+      "Dívida pública e financiamento externo",
+      "Calendário dos projetos de GNL",
+      "Programa com o FMI"
+    ],
+    "sources": [
+      { "type": "Oficial", "name": "Banco de Moçambique", "date": "2026-11-06", "url": "https://www.bancomoc.mz/" },
+      { "type": "Imprensa", "name": "Diário Económico · Economic Briefing do Standard Bank", "date": "2026-11-06", "url": "https://www.diarioeconomico.co.mz/2026/11/06/economia/economic-briefing-standard-bank-anteve-ajustamento-macroeconomico-em-mocambique-em-2027/" }
+    ]
+  }
+}

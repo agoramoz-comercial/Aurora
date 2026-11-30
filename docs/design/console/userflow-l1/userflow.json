@@ -1,0 +1,137 @@
+{
+  "base": "/?design=v4",
+  "checks": {
+    "pageErrors": 0,
+    "horizontalOverflow": 0,
+    "axeSeriousCritical": 0,
+    "areas": 12,
+    "v3PixelDiff": "0,06–0,16% (ruído de animação)"
+  },
+  "steps": [
+    {
+      "n": 1,
+      "flow": "F1",
+      "file": "01-f1-inicio.jpg",
+      "screen": "Início",
+      "action": "Início · foco no 1.º cartão",
+      "expected": "Abre no Início com foco em «Notícias» e o título alinhado",
+      "observed": "OK"
+    },
+    {
+      "n": 2,
+      "flow": "F1",
+      "file": "02-f1-seta.jpg",
+      "screen": "Início",
+      "action": "Tecla →",
+      "expected": "Foco em «Aurora Chat»; a luz muda para rosa",
+      "observed": "OK"
+    },
+    {
+      "n": 3,
+      "flow": "F1",
+      "file": "03-f1-enter.jpg",
+      "screen": "Início · Portfolio em foco",
+      "action": "Enter · abrir área",
+      "expected": "Abre Portfolio Management (área real)",
+      "observed": "OK"
+    },
+    {
+      "n": 4,
+      "flow": "F2",
+      "file": "04-f2-area.jpg",
+      "screen": "Portfolio Management",
+      "action": "N1 · faixa da área + área real",
+      "expected": "Faixa «Área 4 de 12» por cima da área real, sem alterações",
+      "observed": "OK"
+    },
+    {
+      "n": 5,
+      "flow": "F2",
+      "file": "05-f2-alt-seta.jpg",
+      "screen": "Analytics",
+      "action": "Alt + → · área seguinte",
+      "expected": "Passa para Analytics; a luz fica âmbar",
+      "observed": "OK"
+    },
+    {
+      "n": 6,
+      "flow": "F2",
+      "file": "06-f2-pesquisa.jpg",
+      "screen": "Analytics · ⌘K",
+      "action": "⌘K · pesquisa",
+      "expected": "Abre a pesquisa por cima; Esc fecha só a pesquisa",
+      "observed": "OK"
+    },
+    {
+      "n": 7,
+      "flow": "F2",
+      "file": "07-f2-esc.jpg",
+      "screen": "Analytics",
+      "action": "Esc · voltar ao Início",
+      "expected": "Com a pesquisa fechada, Esc volta ao Início",
+      "observed": "OK"
+    },
+    {
+      "n": 8,
+      "flow": "F2",
+      "file": "08-f2-barra.jpg",
+      "screen": "Início",
+      "action": "Clique · Operadores",
+      "expected": "Abre Operadores pela barra de áreas",
+      "observed": "OK"
+    },
+    {
+      "n": 9,
+      "flow": "F2",
+      "file": "09-f2-operadores.jpg",
+      "screen": "Operadores",
+      "action": "Operadores (área real)",
+      "expected": "Área real de Operadores na moldura v4",
+      "observed": "OK"
+    },
+    {
+      "n": 10,
+      "flow": "F3",
+      "file": "10-f3-movel-inicio.jpg",
+      "screen": "Telemóvel · Início",
+      "action": "Barra de áreas em baixo",
+      "expected": "Sem atalhos de teclado; barra inferior com Início e as 12 áreas",
+      "observed": "OK"
+    },
+    {
+      "n": 11,
+      "flow": "F3",
+      "file": "11-f3-movel-area.jpg",
+      "screen": "Telemóvel · Portfolio",
+      "action": "Toque · Início",
+      "expected": "Área aberta; o toque em Início regressa",
+      "observed": "OK"
+    },
+    {
+      "n": 12,
+      "flow": "F3",
+      "file": "12-f3-movel-regresso.jpg",
+      "screen": "Telemóvel · Início",
+      "action": "De volta ao Início",
+      "expected": "Carril de áreas com deslize",
+      "observed": "OK"
+    }
+  ],
+  "compare": [
+    {
+      "area": "Notícias",
+      "v3": "cmp-v3-01-noti-cias.jpg",
+      "v4": "cmp-v4-01-noti-cias.jpg"
+    },
+    {
+      "area": "Portfolio Management",
+      "v3": "cmp-v3-04-portfolio-management.jpg",
+      "v4": "cmp-v4-04-portfolio-management.jpg"
+    },
+    {
+      "area": "Operadores",
+      "v3": "cmp-v3-10-operadores.jpg",
+      "v4": "cmp-v4-10-operadores.jpg"
+    }
+  ]
+}

@@ -4,6 +4,21 @@ import { getAssetMeta, inferAssetClass } from "@/lib/assets/registry";
 import { getForexFlags, getLogoCandidates } from "@/lib/assets/logoSources";
 import type { AssetClass, AssetMeta, ForexMeta } from "@/lib/assets/types";
 
+/** Pick white or ink text for a brand fill, whichever reads better (WCAG luminance). */
+function readableOn(bg: string | undefined, preferred?: string) {
+  const m = /^#?([0-9a-f]{6})$/i.exec((bg ?? "").trim());
+  if (!m) return preferred ?? "#fff";
+  const n = parseInt(m[1]!, 16);
+  const lin = (c: number) => {
+    const v = c / 255;
+    return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+  };
+  const L = 0.2126 * lin((n >> 16) & 255) + 0.7152 * lin((n >> 8) & 255) + 0.0722 * lin(n & 255);
+  const onWhite = 1.05 / (L + 0.05);
+  const onInk = (L + 0.05) / (0.0072 + 0.05); // #0b0f17
+  return onWhite >= 4.5 || onWhite >= onInk ? "#fff" : "#0b0f17";
+}
+
 function Monogram({ meta, size = 22 }: { meta: AssetMeta; size?: number }) {
   const letter =
     meta.assetClass === "forex"
@@ -15,8 +30,8 @@ function Monogram({ meta, size = 22 }: { meta: AssetMeta; size?: number }) {
       className="flex h-full w-full items-center justify-center rounded-[5px] font-semibold"
       style={{
         background: meta.brandColor,
-        color: meta.textColor,
-        fontSize: Math.round(size * 0.42),
+        color: readableOn(meta.brandColor, meta.textColor),
+        fontSize: Math.max(11, Math.round(size * 0.42)),
         lineHeight: 1,
       }}
     >
@@ -25,7 +40,7 @@ function Monogram({ meta, size = 22 }: { meta: AssetMeta; size?: number }) {
   );
 }
 
-function LogoBox({ meta }: { meta: AssetMeta }) {
+function LogoBox({ meta, size = 22 }: { meta: AssetMeta; size?: number }) {
   const [sourceIndex, setSourceIndex] = useState(0);
 
   if (meta.assetClass === "forex") {
@@ -36,7 +51,7 @@ function LogoBox({ meta }: { meta: AssetMeta }) {
   const url = candidates[sourceIndex];
 
   if (!url) {
-    return <Monogram meta={meta} size={22} />;
+    return <Monogram meta={meta} size={size} />;
   }
 
   return (
@@ -48,7 +63,8 @@ function LogoBox({ meta }: { meta: AssetMeta }) {
       loading="lazy"
       decoding="async"
       onError={() => setSourceIndex((i) => i + 1)}
-      className="h-[18px] w-[18px] object-contain"
+      className="object-contain"
+      style={{ width: Math.round(size * 0.82), height: Math.round(size * 0.82) }}
     />
   );
 }
@@ -106,6 +122,22 @@ export function TickerCell({ symbol, assetClass, className }: TickerCellProps) {
         <LogoBox meta={meta} />
       </span>
       <span className="truncate text-[11px] font-semibold tabular-nums text-white">{symbol}</span>
+    </span>
+  );
+}
+
+/** Larger asset logo (falls back to a brand-colour monogram). */
+export function AssetLogo({ symbol, size = 44 }: { symbol: string; size?: number }) {
+  const base = getAssetMeta(symbol);
+  const cls = inferAssetClass(symbol);
+  const meta: AssetMeta =
+    base.assetClass === cls ? base : ({ ...base, assetClass: cls } as AssetMeta);
+  return (
+    <span
+      className="flex shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white/90 ring-1 ring-white/20"
+      style={{ width: size, height: size }}
+    >
+      <LogoBox meta={meta} size={size} />
     </span>
   );
 }

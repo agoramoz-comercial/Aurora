@@ -1,0 +1,214 @@
+{
+  "base": "/?lab=console",
+  "viewport": "1440×900",
+  "steps": [
+    {
+      "n": 1,
+      "flow": "F1",
+      "file": "01-f1-inicio.jpg",
+      "screen": "Início",
+      "action": "Ecrã inicial",
+      "expected": "Palco com saudação, área em foco e carril das 12 áreas",
+      "observed": "achado · o título do Início mostra «Portfolio Management» antes de haver foco; deve começar pelo 1.º cartão",
+      "renderer": "webgl2"
+    },
+    {
+      "n": 2,
+      "flow": "F1",
+      "file": "02-f1-noticias.jpg",
+      "screen": "Início · carril",
+      "action": "Tecla →",
+      "expected": "Foco passa para «Aurora Chat» e a luz do fundo muda de cor",
+      "observed": "OK",
+      "renderer": "webgl2"
+    },
+    {
+      "n": 3,
+      "flow": "F1",
+      "file": "03-f1-chat.jpg",
+      "screen": "Início · carril",
+      "action": "Tecla →",
+      "expected": "Foco passa para «Finanças Pessoais» e a luz do fundo muda de cor",
+      "observed": "OK",
+      "renderer": "webgl2"
+    },
+    {
+      "n": 4,
+      "flow": "F1",
+      "file": "04-f1-financas.jpg",
+      "screen": "Início · carril",
+      "action": "Tecla →",
+      "expected": "Foco passa para «Portfolio Management» e a luz do fundo muda de cor",
+      "observed": "OK",
+      "renderer": "webgl2"
+    },
+    {
+      "n": 5,
+      "flow": "F1",
+      "file": "05-f1-portfolio-enter.jpg",
+      "screen": "Início · Portfolio em foco",
+      "action": "Enter",
+      "expected": "Abre a área Portfolio Management",
+      "observed": "OK",
+      "renderer": "webgl2"
+    },
+    {
+      "n": 6,
+      "flow": "F2",
+      "file": "06-f2-n1-palco.jpg",
+      "screen": "Carteira · N1",
+      "action": "N1 · palco (herói + anel 3D)",
+      "expected": "Valor da carteira em destaque e anel de alocação 3D",
+      "observed": "OK",
+      "renderer": "webgl2"
+    },
+    {
+      "n": 7,
+      "flow": "F2",
+      "file": "07-f2-n2-carril.jpg",
+      "screen": "Carteira · N2",
+      "action": "Tecla →",
+      "expected": "Foco passa para «Obrigações»; painel N3 atualiza",
+      "observed": "OK",
+      "renderer": "webgl2"
+    },
+    {
+      "n": 8,
+      "flow": "F2",
+      "file": "08-f2-n3-painel.jpg",
+      "screen": "Carteira · N3",
+      "action": "Clique · Abrir detalhe técnico",
+      "expected": "Abre o detalhe técnico (N4) de «Obrigações»",
+      "observed": "OK",
+      "renderer": "webgl2"
+    },
+    {
+      "n": 9,
+      "flow": "F2",
+      "file": "09-f2-n4-detalhe.jpg",
+      "screen": "Carteira · N4",
+      "action": "Esc · fechar",
+      "expected": "Fecha o detalhe técnico e volta à área",
+      "observed": "OK",
+      "renderer": "webgl2"
+    },
+    {
+      "n": 10,
+      "flow": "F2",
+      "file": "10-f2-voltar.jpg",
+      "screen": "Carteira",
+      "action": "Esc · voltar ao Início",
+      "expected": "Regressa ao Início",
+      "observed": "OK",
+      "renderer": "webgl2"
+    },
+    {
+      "n": 11,
+      "flow": "F3",
+      "file": "11-f3-clique-cartao.jpg",
+      "screen": "Início",
+      "action": "Clique · cartão da área",
+      "expected": "Abre Portfolio Management com o rato",
+      "observed": "OK",
+      "renderer": "webgl2"
+    },
+    {
+      "n": 12,
+      "flow": "F3",
+      "file": "12-f3-ctrl-seta.jpg",
+      "screen": "Carteira",
+      "action": "Ctrl + → · área seguinte",
+      "expected": "Passa para Analytics; a luz fica âmbar",
+      "observed": "OK",
+      "renderer": "webgl2"
+    },
+    {
+      "n": 13,
+      "flow": "F3",
+      "file": "13-f3-barra-areas.jpg",
+      "screen": "Analytics",
+      "action": "Clique · Operadores",
+      "expected": "Abre Operadores pela barra de áreas",
+      "observed": "OK",
+      "renderer": "webgl2"
+    },
+    {
+      "n": 14,
+      "flow": "F3",
+      "file": "14-f3-inicio.jpg",
+      "screen": "Operadores",
+      "action": "Clique · Início",
+      "expected": "Regressa ao Início",
+      "observed": "OK",
+      "renderer": "webgl2"
+    },
+    {
+      "n": 15,
+      "flow": "F3",
+      "file": "15-f3-regresso.jpg",
+      "screen": "Início",
+      "action": "De volta ao Início",
+      "expected": "Início com o carril de áreas",
+      "observed": "OK",
+      "renderer": "webgl2"
+    },
+    {
+      "n": 16,
+      "flow": "F4",
+      "file": "16-f4-movimento-reduzido.jpg",
+      "screen": "Início",
+      "action": "Movimento reduzido · luz estática",
+      "expected": "Mesmo layout; o campo de luz não se anima",
+      "observed": "OK",
+      "renderer": "webgl2"
+    },
+    {
+      "n": 17,
+      "flow": "F4",
+      "file": "17-f4-sem-gpu.jpg",
+      "screen": "Início",
+      "action": "Sem WebGPU/WebGL · gradiente CSS",
+      "expected": "Fundo em gradiente CSS; tudo funciona",
+      "observed": "OK",
+      "renderer": "css"
+    },
+    {
+      "n": 18,
+      "flow": "F4",
+      "file": "18-f4-telemovel.jpg",
+      "screen": "Início · 390 px",
+      "action": "Telemóvel 390 px",
+      "expected": "Registo do estado atual: layout ainda pensado para desktop",
+      "observed": "achado · sem scroll horizontal, mas barra de áreas cortada, atalhos de teclado tapam conteúdo e não servem em ecrã tátil",
+      "renderer": "css"
+    }
+  ],
+  "errors": [],
+  "findings": [
+    {
+      "sev": "Alta",
+      "passo": 18,
+      "texto": "Telemóvel: barra de áreas cortada; barra de atalhos de teclado tapa o carril e não faz sentido em toque. Precisa de layout móvel (barra inferior de áreas, carril com swipe, painel N3 em folha deslizante)."
+    },
+    {
+      "sev": "Média",
+      "passo": 1,
+      "texto": "Início abre com o título «Portfolio Management» sem foco; alinhar o herói com o primeiro cartão e dar foco inicial ao carril."
+    },
+    {
+      "sev": "Média",
+      "passo": 7,
+      "texto": "O 4.º cartão do carril é cortado pela máscara de desvanecimento à direita; confirmar se é desejado (indica que há mais) ou mostrar contador «4 de 5»."
+    },
+    {
+      "sev": "Baixa",
+      "passo": "5–14",
+      "texto": "Sem GPU as transições demoram ~3 s e o campo passa a estático (modo adaptativo). Em computadores com GPU é imediato."
+    },
+    {
+      "sev": "Baixa",
+      "passo": 8,
+      "texto": "O painel N3 e o botão «Abrir detalhe técnico» ficam longe do carril; considerar ligar visualmente o cartão em foco ao painel."
+    }
+  ]
+}
