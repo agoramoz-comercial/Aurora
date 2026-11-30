@@ -318,7 +318,7 @@ export function TileArt({ id }: { id: SectionId }) {
   );
 }
 
-/** Home rail of the 12 areas. `stats` adds a line per area (lab only; the live shell shows the hint). */
+/** Home rail of the 12 areas. `stats` adds a line per area (hero number of each area). */
 export function AreaTiles({
   onFocus,
   onOpen,

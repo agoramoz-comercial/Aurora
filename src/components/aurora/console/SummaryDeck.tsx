@@ -2,19 +2,24 @@
  * L2 SummaryDeck — N1 hero (real number) · N2 rail · N3 «Em foco» panel / sheet · N4 drawer.
  * Rendered by ConsoleShell above the real workspace for Notícias, Portfolio, Operadores, Finanças.
  */
-import { useEffect, useState } from "react";
+import { Suspense, lazy, useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence } from "framer-motion";
 import { Rail, Chip, type RailItem } from "../cockpit/Rail";
 import type { SectionId } from "../navigation";
 import { DetailPanel, DetailSheet, HeroMetric, TechDrawer, toneLabel } from "./parts";
 import { summaryFor } from "./summaries";
+import { hasWebGL } from "./webgl";
+import { rgbCss } from "./palette";
+
+const Hero3D = lazy(() => import("./Hero3D"));
 
 export function SummaryDeck({ id, narrow }: { id: SectionId; narrow: boolean }) {
   const area = summaryFor(id);
   const [focusId, setFocusId] = useState<string>();
   const [tech, setTech] = useState(false);
   const [sheet, setSheet] = useState(false);
+  const webgl = useMemo(() => hasWebGL(), []);
   useEffect(() => {
     if (!tech && !sheet) return;
     const onKey = (e: KeyboardEvent) => {
@@ -46,7 +51,16 @@ export function SummaryDeck({ id, narrow }: { id: SectionId; narrow: boolean }) 
       className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_360px]"
     >
       <div className="flex min-w-0 flex-col gap-5">
-        <HeroMetric area={area} />
+        <div className="flex items-start justify-between gap-6">
+          <HeroMetric area={area} />
+          {area.ring && webgl && !narrow ? (
+            <div className="-my-4 h-[220px] w-[300px] shrink-0" aria-hidden>
+              <Suspense fallback={null}>
+                <Hero3D slices={area.ring} focus={item?.id} accent={`rgb(${rgbCss(area.c1)})`} />
+              </Suspense>
+            </div>
+          ) : null}
+        </div>
         <div>
           <p className="c4-eyebrow mb-1">
             {area.railLabel} · {idx + 1} de {area.items.length}

@@ -3,6 +3,11 @@
  * N1 hero · N2 rail items · N3 fields · N4 technical note. Used by ConsoleShell.
  */
 import { primaryNews } from "@/data/newsData";
+import { evaluateAlerts } from "@/data/alertsEngine";
+import { BROKERS, CLASS_LABEL, METHOD_META } from "@/data/brokers";
+import { SEED_LISTINGS, CATEGORY_BY_ID } from "@/data/marketplaceData";
+import { SEED_THESES } from "@/data/proofmarket/seed";
+import { YEARS, deliveriesData, teslaDrivers } from "@/data/teslaModel";
 import { holdingsData, portfolioMetrics } from "@/data/portfolio";
 import { ACCOUNTS, DEBTS, seedGoals } from "@/data/personalFinance/seed";
 import { demoTraders } from "@/lib/operadores/demo";
@@ -88,6 +93,12 @@ function portfolio(): ConsoleArea {
     tileStat: "",
     railLabel: "Posições por peso",
     items,
+    ring: hs.map((h, i) => ({
+      id: h.symbol,
+      label: h.symbol,
+      weight: h.exposurePct,
+      color: RING[i % RING.length]!,
+    })),
   };
 }
 
@@ -179,11 +190,248 @@ function financas(): ConsoleArea {
   };
 }
 
+const RING = [
+  "#3fd0c9",
+  "#5b8cff",
+  "#8b6cff",
+  "#f6c95a",
+  "#5ee3a1",
+  "#ff8a5b",
+  "#ff7ab6",
+  "#bfa8ff",
+];
+const SEV: Record<string, Tone | undefined> = { critical: "bad", warning: "warn", info: undefined };
+const SEV_PT: Record<string, string> = {
+  critical: "crítico",
+  warning: "aviso",
+  info: "informação",
+};
+
+function analytics(): ConsoleArea {
+  const order = { critical: 0, warning: 1, info: 2 } as const;
+  const al = [...evaluateAlerts()].sort((a, b) => order[a.severity] - order[b.severity]);
+  const crit = al.filter((a) => a.severity === "critical").length;
+  return {
+    id: "bars",
+    ...PALETTE.bars,
+    eyebrow: "Analytics · motor de alertas da carteira",
+    hero: {
+      label: "Alertas ativos",
+      value: String(al.length),
+      delta: `${crit} críticos · ${al.length - crit} outros`,
+      tone: crit ? "bad" : al.length ? "warn" : "good",
+    },
+    sub: "Regras macro, micro, nano e de sentimento avaliadas sobre as posições da carteira.",
+    tileStat: "",
+    railLabel: "Alertas por gravidade",
+    items: al.slice(0, 10).map((a) => ({
+      id: a.id,
+      title: a.ruleName,
+      detail: a.message,
+      meta: `${a.category} · ${a.affectedAssets.slice(0, 3).join(", ") || "carteira"}`,
+      tone: SEV[a.severity],
+      fields: [
+        ["Gravidade", SEV_PT[a.severity] ?? a.severity],
+        ["Categoria", a.category],
+        ["Ativos", a.affectedAssets.join(", ") || "—"],
+      ],
+      tech: `${a.message} Separador de destino: ${a.targetTab}.`,
+    })),
+  };
+}
+
+function brokers(): ConsoleArea {
+  return {
+    id: "brokers",
+    ...PALETTE.brokers,
+    eyebrow: "Corretoras · ligações suportadas",
+    hero: {
+      label: "Corretoras disponíveis",
+      value: String(BROKERS.length),
+      delta: `${BROKERS.filter((b) => b.methods.includes("api")).length} com ligação por API`,
+      tone: "good",
+    },
+    sub: "Classes de ativos e métodos de ligação de cada corretora. Contas demo por omissão.",
+    tileStat: "",
+    railLabel: "Corretoras",
+    items: BROKERS.map((b) => ({
+      id: b.id,
+      title: b.name,
+      detail: b.classes.map((c) => CLASS_LABEL[c]).join(" · "),
+      meta: `${b.region} · ${b.methods.map((m) => METHOD_META[m].label).join(", ")}`,
+      fields: [
+        ["Região", b.region],
+        ["Classes", String(b.classes.length)],
+        ["Ligação", b.methods.map((m) => METHOD_META[m].label).join(", ")],
+        ["Universo demo", `${b.universe.length} instrumentos`],
+      ],
+      tech: b.methods.map((m) => `${METHOD_META[m].label}: ${METHOD_META[m].hint}`).join(" "),
+    })),
+  };
+}
+
+function benchmark(): ConsoleArea {
+  const m = portfolioMetrics;
+  const rows: [string, string, number, string][] = [
+    ["ytd", "Desempenho no ano", m.ytdPerf, "Retorno da carteira desde 1 de janeiro."],
+    ["alpha", "Alfa no ano", m.ytdAlpha, "Retorno acima do índice de referência no ano."],
+    ["mtd", "Desempenho no mês", m.mtdPerf, "Retorno desde o início do mês."],
+    ["mtda", "Alfa no mês", m.mtdAlpha, "Retorno acima do índice no mês."],
+    [
+      "inc",
+      "Desde o início",
+      m.perfSinceInception,
+      "Retorno acumulado desde a criação da carteira.",
+    ],
+  ];
+  return {
+    id: "benchmarkPage",
+    ...PALETTE.benchmarkPage,
+    eyebrow: "Benchmark · carteira vs. índice",
+    hero: {
+      label: "Alfa no ano",
+      value: pct(m.ytdAlpha),
+      delta: `Carteira ${pct(m.ytdPerf)} no ano · beta líquido ${pt(m.betaNetExposure, 2)}`,
+      tone: toneOf(m.ytdAlpha),
+    },
+    sub: "Métricas de desempenho da carteira institucional usadas pela área.",
+    tileStat: "",
+    railLabel: "Desempenho e alfa",
+    items: rows.map(([id, t, v, d]) => ({
+      id,
+      title: t,
+      detail: pct(v),
+      meta: "Carteira institucional",
+      tone: toneOf(v),
+      fields: [[t, pct(v)]],
+      tech: d,
+    })),
+  };
+}
+
+function dcf(): ConsoleArea {
+  const d = teslaDrivers;
+  const ke = d.treasuryYield10Y + d.companyBeta * d.marketRiskPremium;
+  const last = YEARS.map((y) => y.isActual).lastIndexOf(true);
+  const yr = YEARS[last]!.year;
+  const rows = [...deliveriesData].sort((a, b) => (b.values[last] ?? 0) - (a.values[last] ?? 0));
+  const tot = rows.reduce((s, r) => s + (r.values[last] ?? 0), 0);
+  return {
+    id: "teslaModel",
+    ...PALETTE.teslaModel,
+    eyebrow: `Modelo DCF · ${d.company}`,
+    hero: {
+      label: "Preço por ação no modelo",
+      value: `${pt(d.sharePrice, 2)} ${d.currency}`,
+      delta: `Custo do capital próprio ${pct(ke)} (CAPM) · beta ${pt(d.companyBeta, 2)}`,
+      tone: undefined,
+    },
+    sub: `${Math.round(tot).toLocaleString("pt-PT")} entregas em ${yr} (último ano real do modelo).`,
+    tileStat: "",
+    railLabel: `Entregas por modelo · ${yr}`,
+    items: rows.map((r) => ({
+      id: r.model,
+      title: r.model,
+      detail: `${Math.round(r.values[last] ?? 0).toLocaleString("pt-PT")} entregas em ${yr}`,
+      meta: tot ? `${pt(((r.values[last] ?? 0) / tot) * 100)}% do total` : "",
+      fields: [
+        [`Entregas ${yr}`, Math.round(r.values[last] ?? 0).toLocaleString("pt-PT")],
+        [
+          `Previsão ${YEARS[YEARS.length - 1]!.year}`,
+          Math.round(r.values[YEARS.length - 1] ?? 0).toLocaleString("pt-PT"),
+        ],
+      ],
+      tech: `Pressupostos: taxa sem risco ${pct(d.treasuryYield10Y, 2)}, prémio de risco ${pct(d.marketRiskPremium)}, imposto ${pct(d.corporateTaxRate, 0)}, inflação ${pct(d.expectedInflation)}.`,
+    })),
+  };
+}
+
+function marketplace(): ConsoleArea {
+  const l = [...SEED_LISTINGS].sort((a, b) => b.watchers - a.watchers);
+  const total = l.reduce((s, x) => s + x.priceUsd, 0);
+  return {
+    id: "marketplace",
+    ...PALETTE.marketplace,
+    eyebrow: "Marketplace · listagens",
+    hero: {
+      label: "Listagens ativas",
+      value: String(l.length),
+      delta: `${usd(total)} em valor anunciado`,
+      tone: undefined,
+    },
+    sub: `${new Set(l.map((x) => x.category)).size} categorias · ordenadas por quem as segue.`,
+    tileStat: "",
+    railLabel: "Mais seguidas",
+    items: l.slice(0, 10).map((x) => ({
+      id: x.id,
+      title: x.title,
+      detail: usd(x.priceUsd),
+      meta: `${CATEGORY_BY_ID[x.category]?.label ?? x.category} · ${x.location}`,
+      fields: [
+        ["Preço", usd(x.priceUsd)],
+        ["Estado", x.condition],
+        ["Visitas", x.views.toLocaleString("pt-PT")],
+        ["A seguir", String(x.watchers)],
+      ],
+      tech: x.description,
+    })),
+  };
+}
+
+const HZ: Record<string, string> = {
+  lt3m: "< 3 meses",
+  "3-12m": "3 a 12 meses",
+  "1-3a": "1 a 3 anos",
+  gt3a: "> 3 anos",
+};
+
+function proofmarket(): ConsoleArea {
+  const th = SEED_THESES;
+  const open = th.filter((t) => t.counterOpen).length;
+  return {
+    id: "proofmarket",
+    ...PALETTE.proofmarket,
+    eyebrow: "Aurora Chat · teses auditáveis",
+    hero: {
+      label: "Teses publicadas",
+      value: String(th.length),
+      delta: `${open} com contra-tese aberta`,
+      tone: undefined,
+    },
+    sub: "Cada tese tem mecanismo, riscos, critério de invalidação e revisões datadas.",
+    tileStat: "",
+    railLabel: "Teses",
+    items: th.slice(0, 10).map((t) => {
+      const v = t.versions[t.versions.length - 1]!;
+      return {
+        id: t.id,
+        title: `${t.entity.name} · ${t.stance}`,
+        detail: v.claim,
+        meta: `${t.status} · revisão ${t.reviewDue}`,
+        tone: t.counterOpen ? ("warn" as Tone) : undefined,
+        fields: [
+          ["Horizonte", HZ[t.horizon] ?? t.horizon],
+          ["Risco", String(t.risk)],
+          ["Versão", v.version],
+          ["Revisões", String(t.reviews.length)],
+        ],
+        tech: `Mecanismo: ${v.mechanism} Invalidação: ${v.invalidation}`,
+      };
+    }),
+  };
+}
+
 const BUILDERS: Partial<Record<SectionId, () => ConsoleArea>> = {
   home: news,
   grid: portfolio,
   operadores,
   financas,
+  bars: analytics,
+  brokers,
+  benchmarkPage: benchmark,
+  teslaModel: dcf,
+  marketplace,
+  proofmarket,
 };
 const cache = new Map<SectionId, ConsoleArea>();
 export function summaryFor(id: SectionId): ConsoleArea | null {

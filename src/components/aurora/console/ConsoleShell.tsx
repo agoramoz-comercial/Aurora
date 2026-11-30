@@ -14,6 +14,7 @@ import { AmbientField } from "./ambient/AmbientField";
 import { PALETTE, rgbCss, spotUv } from "./palette";
 import { AreaTiles, BottomAreaBar, HintsBar, spring, useNarrow } from "./parts";
 import { SummaryDeck } from "./SummaryDeck";
+import { summaryFor } from "./summaries";
 import { TopBar } from "../cockpit/TopBar";
 import type { AmbientMode } from "../cockpit/ambient";
 import { SECTIONS, type SectionId } from "../navigation";
@@ -24,6 +25,15 @@ const isTyping = () => {
   return !!el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName));
 };
 const dialogOpen = () => !!document.querySelector('[role="dialog"], [role="alertdialog"]');
+
+// Home tiles: the hero number of each area that has a real-data summary.
+const tileDetails: Record<string, string> = {};
+for (const s of SECTIONS) {
+  const a = summaryFor(s.id);
+  if (a) {
+    tileDetails[s.id] = `${a.hero.label} · ${a.hero.value}`;
+  }
+}
 
 export default function ConsoleShell({
   active,
@@ -73,6 +83,7 @@ export default function ConsoleShell({
   const pal = PALETTE[lit];
   const idx = SECTIONS.findIndex((s) => s.id === lit);
   const section = SECTIONS[idx]!;
+  const focusSummary = home ? summaryFor(section.id) : null;
   const glassed = active !== "proofmarket" && active !== "home";
 
   return (
@@ -164,12 +175,26 @@ export default function ConsoleShell({
               </p>
               <h1 className="c4-display mt-2 max-w-[880px]">{section.label}</h1>
               <p className="mt-2 max-w-[640px] text-[16px] text-[var(--c4-ink-2)]">
-                {section.hint}
+                {focusSummary ? (
+                  <>
+                    {focusSummary.hero.label}:{" "}
+                    <strong className="text-[var(--c4-ink-1)]">{focusSummary.hero.value}</strong> ·{" "}
+                    {focusSummary.hero.delta}
+                  </>
+                ) : (
+                  section.hint
+                )}
               </p>
               <p className="c4-eyebrow mt-6">
                 Áreas · {idx + 1} de {SECTIONS.length}
               </p>
-              <AreaTiles narrow={narrow} onFocus={setHover} onOpen={open} />
+              <AreaTiles
+                narrow={narrow}
+               
+                details={tileDetails}
+                onFocus={setHover}
+                onOpen={open}
+              />
             </motion.section>
           ) : (
             <motion.div

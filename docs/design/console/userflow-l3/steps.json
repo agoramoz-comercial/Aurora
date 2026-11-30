@@ -1,0 +1,110 @@
+{
+ "steps": [
+  {
+   "n": 1,
+   "area": "Início",
+   "act": "Abrir a Aurora com ?design=v4",
+   "exp": "Início: número real da área em foco por baixo do título e em cada cartão",
+   "f": "l3-01.jpg"
+  },
+  {
+   "n": 2,
+   "area": "Início",
+   "act": "Premir → até Portfolio",
+   "exp": "O texto passa a «Valor da carteira (AUM): 100 612 USD»",
+   "f": "l3-02.jpg"
+  },
+  {
+   "n": 3,
+   "area": "Portfolio",
+   "act": "Clicar «Portfolio» na barra de áreas",
+   "exp": "N1 com anel 3D das posições; N2 rail; N3 «Em foco»",
+   "f": "l3-03.jpg"
+  },
+  {
+   "n": 4,
+   "area": "Portfolio",
+   "act": "Premir →",
+   "exp": "O anel destaca a posição em foco",
+   "f": "l3-04.jpg"
+  },
+  {
+   "n": 5,
+   "area": "Portfolio",
+   "act": "Premir Enter",
+   "exp": "N4: detalhe técnico",
+   "f": "l3-05.jpg"
+  },
+  {
+   "n": 6,
+   "area": "Analytics",
+   "act": "Clicar «Analytics» na barra de áreas",
+   "exp": "N1 número real; N2 rail; N3 «Em foco»",
+   "f": "l3-06.jpg"
+  },
+  {
+   "n": 7,
+   "area": "Analytics",
+   "act": "Premir →",
+   "exp": "Painel N3 acompanha o cartão",
+   "f": "l3-07.jpg"
+  },
+  {
+   "n": 8,
+   "area": "Analytics",
+   "act": "Premir Enter",
+   "exp": "N4: detalhe técnico",
+   "f": "l3-08.jpg"
+  },
+  {
+   "n": 9,
+   "area": "Corretoras",
+   "act": "Clicar «Corretoras» na barra de áreas",
+   "exp": "N1 número real; N2 rail; N3 «Em foco»",
+   "f": "l3-09.jpg"
+  },
+  {
+   "n": 10,
+   "area": "Benchmark",
+   "act": "Clicar «Benchmark» na barra de áreas",
+   "exp": "N1 número real; N2 rail; N3 «Em foco»",
+   "f": "l3-10.jpg"
+  },
+  {
+   "n": 11,
+   "area": "DCF",
+   "act": "Clicar «DCF» na barra de áreas",
+   "exp": "N1 número real; N2 rail; N3 «Em foco»",
+   "f": "l3-11.jpg"
+  },
+  {
+   "n": 12,
+   "area": "Marketplace",
+   "act": "Clicar «Marketplace» na barra de áreas",
+   "exp": "N1 número real; N2 rail; N3 «Em foco»",
+   "f": "l3-12.jpg"
+  },
+  {
+   "n": 13,
+   "area": "Aurora Chat",
+   "act": "Clicar «Aurora Chat» na barra de áreas",
+   "exp": "N1 número real; N2 rail; N3 «Em foco»",
+   "f": "l3-13.jpg"
+  },
+  {
+   "n": 14,
+   "area": "Analytics · telemóvel",
+   "act": "Tocar «Analytics» na barra inferior",
+   "exp": "Herói e rail em coluna, sem deslocamento lateral",
+   "f": "l3-14.jpg"
+  },
+  {
+   "n": 15,
+   "area": "Analytics · telemóvel",
+   "act": "Tocar no primeiro cartão",
+   "exp": "N3 abre como folha inferior",
+   "f": "l3-15.jpg"
+  }
+ ],
+ "errs": []
+}
