@@ -24,6 +24,7 @@ export function Rail({
   width = 236,
   snap = false,
   autoFocus = false,
+  dimOthers = false,
 }: {
   label: string;
   items: RailItem[];
@@ -34,6 +35,8 @@ export function Rail({
   snap?: boolean;
   /** Opt-in: focus the first card on mount (console home). */
   autoFocus?: boolean;
+  /** Opt-in: cards that are not in focus step back (dimmer, less saturated). */
+  dimOthers?: boolean;
 }) {
   const [active, setActive] = useState(0);
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -92,8 +95,11 @@ export function Rail({
               width: on ? width * 1.3 : width,
               height: it.art ? (on ? 250 : 210) : on ? 190 : 156,
               background: "var(--cx-glass-regular)",
+              ...(dimOthers && !on
+                ? { opacity: 0.55, filter: "saturate(.55) brightness(.75)" }
+                : {}),
               transition:
-                "width var(--cx-t-view) var(--cx-ease), height var(--cx-t-view) var(--cx-ease), transform var(--cx-t-comp) var(--cx-ease), box-shadow var(--cx-t-comp) var(--cx-ease)",
+                "width var(--cx-t-view) var(--cx-ease), height var(--cx-t-view) var(--cx-ease), transform var(--cx-t-comp) var(--cx-ease), box-shadow var(--cx-t-comp) var(--cx-ease), opacity 400ms var(--cx-ease), filter 400ms var(--cx-ease)",
             }}
           >
             {it.art ? (

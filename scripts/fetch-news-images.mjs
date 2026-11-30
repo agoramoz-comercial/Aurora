@@ -31,6 +31,20 @@ for (const [key, p] of Object.entries(photos)) {
     console.warn(`[news-img] ${key}: ${e.message} — a app usa o URL da Wikimedia.`);
   }
 }
+// 4K copies for the page background (3840 px thumbnail; 1920 px when the original is smaller).
+let k4 = 0;
+for (const [key, p] of Object.entries(photos)) {
+  const out = new URL(`${key}-4k.jpg`, dir);
+  try { await access(out); k4++; continue; } catch {}
+  for (const url of [p.remote.replace("/1280px-", "/3840px-"), p.remote.replace("/1280px-", "/1920px-")]) {
+    try {
+      const res = await fetch(url, { headers: { "User-Agent": "AuroraBuild/1.0 (news photos; build-time download)" }, signal: AbortSignal.timeout(30_000) });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      await writeFile(out, Buffer.from(await res.arrayBuffer())); k4++; break;
+    } catch (e) { console.warn(`[news-img] ${key} 4k: ${e.message}`); }
+  }
+}
+console.log(`[news-img] ${k4}/${Object.keys(photos).length} fotos 4K`);
 console.log(`[news-img] ${ok}/${Object.keys(photos).length} fotos em public/news-img`);
 
 // Company logos (Wikimedia Commons, official SVGs) → public/logos/<SYMBOL>.svg
